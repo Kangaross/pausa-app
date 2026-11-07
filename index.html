@@ -523,7 +523,7 @@ function radioItem(host,id,text,lo,hi,ends,get,set){const d=document.createEleme
 function perStart(from){perFrom=from||"prof";PA={bat:Array(12).fill(null),bwas:Array(7).fill(null),pss:Array(10).fill(null)};view("per");perForm()}
 function perForm(){$("perh").textContent="Valutazione periodica";$("perback").textContent=perFrom==="home"?"← Home":"← Profilo";
  const card=(k,t,src,ins)=>`<div class="card" role="group" aria-labelledby="ph_${k}"><h2 id="ph_${k}">${t}</h2><p class="note" style="margin:0 0 6px">${src}</p><p class="sub" style="margin:0">${ins}</p><div id="pi_${k}"></div></div>`;
- $("perb").innerHTML='<p class="sub">Tre questionari nelle versioni italiane validate, circa 5 minuti. I risultati restano su questo dispositivo e non sono una diagnosi.</p>'+
+ $("perb").innerHTML='<p class="sub">Tre questionari nelle versioni italiane validate, circa 5 minuti. I risultati restano su questo dispositivo e non sono una diagnosi.</p><p class="note cav" style="margin:-8px 0 16px">Le domande sono riportate come nelle versioni validate, senza modifiche: per questo alcune usano il «lei» e il maschile. Le frasi introduttive di ogni questionario sono invece dell’app.</p>'+
   card("bat","Burnout · BAT-12","Burnout Assessment Tool, versione italiana a 12 item (Mazzetti et al., 2022).","Pensa al tuo lavoro. Con quale frequenza ti capita ciascuna di queste situazioni?")+
   card("bwas","Dipendenza dal lavoro · BWAS","Bergen Work Addiction Scale, versione italiana (Molino et al., 2022; Falco et al., 2022).","Con quale frequenza, nell’ultimo anno…")+
   card("pss","Stress percepito · PSS-10","Perceived Stress Scale a 10 item, versione italiana (Messineo e Tosto, 2024).","Le domande riguardano pensieri e sensazioni dell’ultimo mese.")+
