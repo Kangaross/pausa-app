@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pausa – burnout e dipendenza dal lavoro</title>
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" sizes="180x180">
-<link rel="manifest" href="manifest.webmanifest?v=2">
-<meta name="theme-color" content="#7A9D85">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#4F7A62">
+<meta name="description" content="Pausa: monitoraggio dello stress lavoro-correlato e della work addiction (prototipo di ricerca)">
+<meta name="app-version" content="1.5.0-5a298eb4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pausa">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Pausa – stress lavoro-correlato e work addiction</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-<style>:root{--bg:#E9ECE2;--card:#F8F7F0;--ink:#1F2B26;--mute:#52625A;--line:#D1D8C8;--sage:#46705A;--sage-d:#33574A;--soft:#D8E1D2;--blue:#476883;--warn:#9B3B34;--warn-bg:#F0DDD8;--sand:#EFE7D5;--line-c:#7A8775;--shadow:none;--disp:"Newsreader",Georgia,serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141D19;--card:#1D2823;--ink:#E8EFEA;--mute:#A3B6AB;--line:#2F4038;--sage:#8FB39B;--sage-d:#A9C9B4;--soft:#273630;--blue:#8FAEC2;--warn:#E8A398;--warn-bg:#3A2522;--sand:#141D19;--line-c:#66796F;--shadow:none;color-scheme:dark}}
+<style>:root{--bg:#E9ECE2;--card:#F8F7F0;--ink:#1F2B26;--mute:#52625A;--line:#D1D8C8;--sage:#46705A;--sage-d:#33574A;--soft:#D8E1D2;--blue:#476883;--stress:#A8651A;--warn:#9B3B34;--warn-bg:#F0DDD8;--sand:#EFE7D5;--line-c:#7A8775;--shadow:none;--disp:"Newsreader",Georgia,serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141D19;--card:#1D2823;--ink:#E8EFEA;--mute:#A3B6AB;--line:#2F4038;--sage:#8FB39B;--sage-d:#A9C9B4;--soft:#273630;--blue:#8FAEC2;--stress:#D9A441;--warn:#E8A398;--warn-bg:#3A2522;--sand:#141D19;--line-c:#66796F;--shadow:none;color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 .app{max-width:460px;margin:0 auto;padding:26px 18px 120px}
@@ -20,6 +25,7 @@ h1{font:400 34px/1.1 var(--disp);letter-spacing:-.015em;margin:0 0 6px}
 h2{font:500 21px/1.25 var(--disp);margin:0 0 8px}
 .sub{color:var(--mute);font-size:15px;margin:0 0 18px}
 .hide{display:none}
+[data-spenta]{display:none!important}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .pill{display:inline-block;padding:3px 11px;border-radius:8px;background:var(--soft);color:var(--sage-d);font-weight:600;font-size:13px;white-space:nowrap}
@@ -54,6 +60,7 @@ svg .ln{stroke-linecap:round;stroke-linejoin:round}
 .dh{text-align:center;font-size:13px;color:var(--mute)}
 .day{border:1.5px solid transparent;background:var(--sand);color:var(--ink);border-radius:12px;padding:6px 0 4px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-height:50px}
 .day.td{border-color:var(--sage)}.day.sel{background:var(--sage);color:var(--card);font-weight:700}
+.day.sel .dots i{box-shadow:0 0 0 1.5px var(--card)}
 .dots{display:flex;gap:3px;margin-top:4px;height:6px}.dots i{width:6px;height:6px;border-radius:50%;margin:0}
 .mn{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.mn button{width:44px;height:44px;padding:0;border-radius:50%}
 nav{position:fixed;left:0;right:0;bottom:0;padding:0 14px calc(env(safe-area-inset-bottom,0px) + 12px);pointer-events:none}
@@ -141,10 +148,36 @@ h1:focus,h2:focus{outline:none}
 .perh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .cav{border-left:3px solid var(--line-c);padding:2px 0 2px 10px}
 .q.miss p{color:var(--warn)}.q.miss .opt button{border-color:var(--warn);border-width:2px}
+.estr{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:6px}
+.estr i{flex:1;height:4px;border-radius:2px;background:var(--sage);background:linear-gradient(90deg in oklch,var(--sage),var(--warn))}
+.pq{border-top:1px solid var(--line);padding:14px 0 4px}.pq:first-of-type{border-top:0}
+.pq svg{display:block;margin-top:6px;overflow:visible}
+details.val{margin-top:10px;font-size:14px}details.val summary{cursor:pointer;color:var(--sage-d);font-weight:700;min-height:44px;display:flex;align-items:center}
+details.val table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}details.val th,details.val td{text-align:right;padding:6px 0;border-top:1px solid var(--line);font-weight:400}details.val th:first-child{text-align:left}details.val thead th{color:var(--mute);border-top:0}
+.opt.q4{display:flex;justify-content:space-between}
+.ends span:last-child{text-align:right}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (max-width:384px){#asum{white-space:normal;text-align:right}.app{padding-left:14px;padding-right:14px}.num{font-size:42px}}
 @media (max-width:374px){.pill{white-space:normal}nav button{font-size:11.5px}input[type=time]{padding:12px 8px}}
 @media (max-width:339px){nav button{font-size:11px}nav div{gap:0}}
+:root{--ob-m:#E9ECE2;--ob-n:#DDE2D6;--ob-t:#EFE7D5;--ob-b:#D9CDB2;--ob-f:#F8F7F0;--ob-p:#33574A;--ob-q:#46705A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ob-m:#25332D;--ob-n:#1F2B26;--ob-t:#3B372B;--ob-b:#575040;--ob-f:#D3D8CC;--ob-p:#0F1714;--ob-q:#5E8A73}}
+:root[data-theme="dark"]{--ob-m:#25332D;--ob-n:#1F2B26;--ob-t:#3B372B;--ob-b:#575040;--ob-f:#D3D8CC;--ob-p:#0F1714;--ob-q:#5E8A73}
+#onb{position:fixed;inset:0;z-index:90;background:var(--card);overflow-y:auto}
+.onbp{display:flex;flex-direction:column;min-height:100%;min-width:0}
+/* Il tavolo occupa il 14,5% più basso del disegno: lo sfondo lo prosegue ai lati, qualunque sia la larghezza */
+.onbf{position:relative;flex:999 0 190px;max-height:430px;display:flex;background:linear-gradient(to top,var(--ob-t) 13.25%,var(--ob-b) 13.25% 14.5%,var(--ob-m) 14.5%)}
+.onbf.s2{background:linear-gradient(to top,var(--ob-t) 13.25%,var(--ob-b) 13.25% 14.5%,var(--ob-n) 14.5%)}
+.onbf svg{position:absolute;inset:0;width:100%;height:100%}
+.onbt{position:absolute;z-index:1;top:calc(env(safe-area-inset-top,0px) + 8px);min-height:44px;padding:0 12px;border:0;background:none;color:var(--sage-d);font:inherit;font-weight:700;cursor:pointer}
+.onbt.sal{right:12px}.onbt.ind{left:12px}
+.onbc{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:24px 24px calc(env(safe-area-inset-bottom,0px) + 24px);width:100%;max-width:520px;margin:0 auto}
+.onbc h1{font-size:33px;text-wrap:balance;margin:0 0 12px}.onbc p{margin:0 0 12px;color:var(--mute);font-size:17px;line-height:1.5}.onbc p.nt{font-size:15px}
+.onbn{display:flex;align-items:center;justify-content:space-between}.onbn .cta{width:auto;margin:0;padding:12px 34px}
+.onba .cta{margin-top:12px}.onba .onbd{justify-content:center;margin-bottom:4px}
+.onbd{display:flex;gap:8px}.onbd i{width:8px;height:8px;border-radius:99px;background:var(--line-c);opacity:.6}.onbd i.on{width:24px;background:var(--sage);opacity:1}
+@media (max-width:350px){.onbc h1{font-size:28px}.onbc{padding-left:20px;padding-right:20px}.onbt .tx{display:none}.onbt.ind{font-size:20px}}
+@media (min-width:700px) and (min-height:700px){#onb{display:flex;background:var(--bg);align-items:center;justify-content:center;padding:24px}.onbp{flex:none;width:440px;min-height:0;height:min(820px,calc(100vh - 48px));background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden}}
 </style>
 </head>
 <body>
@@ -152,11 +185,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 <section id="t-home">
   <h1 id="hg" tabindex="-1">Buongiorno</h1>
-  <p class="sub">Scegli l’area che vuoi registrare oggi.</p>
+  <p class="sub">Un check-in al giorno, circa 2 minuti.</p>
   <div class="srcbar" id="sb-home"></div>
   <div class="today" id="today" role="group" aria-label="Check-in di oggi"></div>
   <div id="cats"></div>
-  <p class="note" id="dh">Indicatori esplorativi, ispirati alle dimensioni di BAT e BWAS: non sono test validati e non producono una diagnosi.</p>
+  <p class="note" id="dh">Indicatori esplorativi: Pausa non è uno strumento diagnostico. Lo stress usa i 4 item della scala POS, riferiti alla giornata invece che agli ultimi 6 mesi: in questa forma non è un test validato. Le frasi sulla work addiction sono ispirate alle dimensioni della BWAS.</p>
   <div id="alerts"></div>
   <div id="perdue"></div>
   <div class="card" id="rec"></div>
@@ -166,15 +199,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <button class="back" id="back">← Home</button>
   <h1 id="ct" tabindex="-1"></h1>
   <p class="note hide" id="cdt" style="margin:0 0 10px"></p>
-  <p class="sub">Pensa alla giornata di lavoro. Quanto ti riconosci in ciascuna frase?</p>
+  <div id="items">
+    <div class="card" role="group" aria-labelledby="chs"><h2 id="chs">Stress lavoro-correlato</h2><p class="sub" id="chi_s" style="margin:0"></p><div id="items_s"></div></div>
+    <div class="card" role="group" aria-labelledby="cha"><h2 id="cha">Work addiction</h2><p class="sub" id="chi_a" style="margin:0"></p><div id="items_a"></div></div>
+  </div>
   <div class="card">
-    <div id="items"></div>
+    <h2>La giornata</h2>
+    <p class="note" style="margin:0">Dati di contesto: non entrano nei punteggi.</p>
     <div class="two">
       <div><label class="l" for="wh">Ore lavorate</label><input id="wh" type="number" min="0" max="16" step="0.25" value="9" inputmode="decimal" aria-describedby="whe"></div>
-      <div class="bo"><label class="l" for="br">Ore di pausa</label><input id="br" type="number" min="0" max="8" step="0.25" value="0.5" inputmode="decimal" aria-describedby="whe"></div>
+      <div><label class="l" for="br">Ore di pausa</label><input id="br" type="number" min="0" max="8" step="0.25" value="0.5" inputmode="decimal" aria-describedby="whe"></div>
     </div>
     <p class="err" id="whe" role="alert"></p>
-    <fieldset class="bo"><legend class="l">Cosa ha pesato oggi? <span class="note">(facoltativo)</span></legend><div class="chips" id="fac"></div></fieldset>
+    <fieldset><legend class="l"><span id="fleg">Cosa ha pesato oggi?</span> <span class="note">(facoltativo)</span></legend><div class="chips" id="fac"></div></fieldset>
     <label class="l" for="nt">Note (facoltative)</label>
     <textarea id="nt" rows="3" placeholder="Una riflessione, solo per te."></textarea>
     <button class="cta" id="save">Salva check-in</button>
@@ -196,14 +233,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <div class="card">
     <div class="mn"><button id="pm" aria-label="Mese precedente">←</button><b id="mt" style="text-transform:capitalize"></b><button id="nm" aria-label="Mese successivo">→</button></div>
     <div class="grid" id="grid"></div>
-    <div class="leg"><span><i style="background:var(--warn)"></i>Burnout</span><span><i style="background:var(--blue)"></i>Dipendenza dal lavoro</span></div>
+    <div class="leg"><span><i style="background:var(--stress)"></i>Stress lavoro-correlato</span><span><i style="background:var(--blue)"></i>Work addiction</span></div>
   </div>
   <div class="card" id="det"></div>
   <div class="card">
     <h2>Andamento, ultimi 14 giorni</h2>
-    <p class="note" style="margin:0 0 6px">Scala da 1 a 5. Le interruzioni nella linea sono giorni senza check-in.</p>
-    <svg id="tr" viewBox="0 0 400 200" width="100%" role="img" aria-label="Andamento di burnout e dipendenza dal lavoro"></svg>
-    <div class="leg"><span><i style="background:var(--warn)"></i>Burnout</span><span><i style="background:var(--blue)"></i>Dipendenza dal lavoro</span></div>
+    <p class="note" style="margin:0 0 6px">Scala da 1 a 5: più in alto, più il segnale è presente. Le interruzioni nella linea sono giorni senza check-in.</p>
+    <svg id="tr" viewBox="0 0 400 200" width="100%" role="img" aria-label="Andamento di stress lavoro-correlato e work addiction"></svg>
+    <div class="leg"><span><i style="background:var(--stress)"></i>Stress lavoro-correlato</span><span><i style="background:var(--blue)"></i>Work addiction</span></div>
   </div>
 </section>
 
@@ -211,18 +248,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 <section id="t-stat" class="hide">
   <h1 tabindex="-1">Statistiche</h1>
-  <p class="sub">Cosa mostrano i check-in e, quando ci sono, i dati fisici.</p>
+  <p class="sub" data-funzione="datiFisiologici">Cosa mostrano i check-in e, quando ci sono, i dati fisici.</p>
+  <p class="sub" data-senza="datiFisiologici">Cosa mostrano i check-in.</p>
   <div class="srcbar" id="sb-stat"></div>
   <div class="card" id="wk"></div>
   <div class="card">
     <h2>I due indicatori, ultimi 14 giorni</h2>
     <p class="note" style="margin:0 0 6px">Scala da 1 a 5: più in alto, più il segnale è presente.</p>
-    <svg id="ch3" viewBox="0 0 400 140" width="100%" role="img" aria-label="Burnout e dipendenza dal lavoro negli ultimi 14 giorni"></svg>
-    <div class="leg"><span><i style="background:var(--warn)"></i>Burnout</span><span><i style="background:var(--blue)"></i>Dipendenza dal lavoro</span></div>
+    <svg id="ch3" viewBox="0 0 400 140" width="100%" role="img" aria-label="Stress lavoro-correlato e work addiction negli ultimi 14 giorni"></svg>
+    <div class="leg"><span><i style="background:var(--stress)"></i>Stress lavoro-correlato</span><span><i style="background:var(--blue)"></i>Work addiction</span></div>
+    <div id="ch3t"></div>
   </div>
-  <div class="card"><h2>Burnout, per dimensione</h2><p class="note" style="margin:0 0 4px">Il colore va dal verde (valori bassi) al rosso (valori alti). Per il recupero è invertito: un valore basso è la condizione critica.</p><div id="db"></div></div>
-  <div class="card"><h2>Dipendenza dal lavoro, per dimensione</h2><div id="da"></div></div>
-  <div class="card">
+  <div class="card" id="pst"></div>
+  <div class="card"><h2>Stress lavoro-correlato</h2><p class="note" style="margin:0 0 4px">Nelle barre il verde indica valori vicini a 1, il rosso valori vicini a 5. La scala POS ha un solo punteggio, quindi una sola barra.</p><div class="estr" aria-hidden="true" style="margin-bottom:10px"><span>1 basso</span><i></i><span>5 alto</span></div><div id="ds"></div></div>
+  <div class="card"><h2>Work addiction, per dimensione</h2><div id="da"></div></div>
+  <div class="card" data-funzione="datiFisiologici">
     <h2>Dati fisici</h2>
     <p class="note" style="margin:0 0 10px" id="fisn"></p>
     <div id="fis">
@@ -242,7 +282,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 <section id="t-prof" class="hide">
   <button class="back hide" id="pback">← Profilo</button>
   <h1 id="ph" tabindex="-1">Profilo</h1>
-  <p class="sub" id="psub">Il tuo riepilogo e le impostazioni dell’app.</p>
+  <p class="sub" id="psub">Il tuo riepilogo e le impostazioni dell’app. Versione 1.5.0 (build 5a298eb4).</p>
   <div class="card" id="prsum"></div>
   <div class="settings">
   <h2 class="sh" id="psh">Impostazioni</h2>
@@ -250,9 +290,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <div id="psubs">
   <div class="card"><h2 id="hdt">I miei dati</h2><div id="pdc"></div></div>
   <div class="card"><h2 id="hpr">Privacy e backup</h2><div id="prc"></div></div>
-  <div class="card"><h2 id="hdp">Pausa adattiva</h2><div id="adpc"></div></div>
+  <div class="card" data-funzione="pausaAdattiva"><h2 id="hdp">Pausa adattiva</h2><div id="adpc"></div></div>
   <div class="card"><h2>Aspetto</h2><div class="seg" id="theme" role="group" aria-label="Tema dell’app"><button data-th="auto" aria-pressed="true">Automatico</button><button data-th="light" aria-pressed="false">Chiaro</button><button data-th="dark" aria-pressed="false">Scuro</button></div><p class="note">Automatico segue le impostazioni del dispositivo.</p></div>
-  <div class="card">
+  <div class="card" data-funzione="datiFisiologici">
     <div class="row"><h2 style="margin:0">Autorizzazioni concesse</h2><span class="pill off" id="asum"></span></div>
     <p class="note">Le app collegate possono condividere sonno, battito a riposo e HRV. Puoi revocare l’accesso in qualsiasi momento. Nel prototipo la connessione è simulata.</p>
     <div id="alist"></div>
@@ -263,38 +303,61 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     <div class="sw"><label for="nf">Notifiche discrete</label><input type="checkbox" id="nf" checked></div>
     <label class="l" for="sens">Sensibilità</label>
     <select id="sens"><option value="3.6">Bassa</option><option value="3.4" selected>Standard</option><option value="3.2">Alta</option></select>
-    <p class="note">Le soglie sono provvisorie e vanno tarate sulla letteratura.</p>
+    <p class="note">Decide da quale media compare “Indicatore da monitorare”: 3,6 con Bassa, 3,4 con Standard, 3,2 con Alta. Sono soglie provvisorie scelte per l’app: non vengono dagli autori delle scale e non hanno valore clinico.</p>
   </div>
   <div class="card">
     <h2 id="hvp">Valutazione periodica</h2>
     <div id="pvc"></div>
   </div>
-  <div class="card"><h2 id="hdd">Dati dimostrativi</h2><div class="sw"><label for="dm">Rendi disponibili i dati di esempio</label><input type="checkbox" id="dm" checked></div><div class="sw"><label for="dv">Mostra ora i dati di esempio</label><input type="checkbox" id="dv"></div><p class="note">Il prototipo include 13 giorni di esempio, sonno e HRV compresi, per mostrare calendario e statistiche. I dati di esempio hanno una vista separata: non si sommano mai ai tuoi check-in e non entrano nelle tue medie né nei tuoi avvisi. I tuoi check-in vengono salvati con la loro data, in questo browser.</p></div>
+  <div class="card"><h2 id="hdd">Dati dimostrativi</h2><div class="sw"><label for="dm">Rendi disponibili i dati di esempio</label><input type="checkbox" id="dm" checked></div><div class="sw"><label for="dv">Mostra ora i dati di esempio</label><input type="checkbox" id="dv"></div><p class="note">Il prototipo include 13 giorni di esempio<span data-funzione="datiFisiologici">, sonno e HRV compresi,</span> per mostrare calendario e statistiche. I dati di esempio hanno una vista separata: non si sommano mai ai tuoi check-in e non entrano nelle tue medie né nei tuoi avvisi. I tuoi check-in vengono salvati con la loro data, in questo browser.</p></div>
   <div class="card src">
     <h2>Fonti</h2>
-    <h3>Valutazione periodica</h3>
+    <h3>Questionari ogni 4 settimane</h3>
     <ul style="padding-left:18px;margin:0">
-      <li>Mazzetti, Consiglio, Santarpia, Borgogni, Guglielmi &amp; Schaufeli (2022). Italian Validation of the 12-Item Version of the Burnout Assessment Tool (BAT-12). <i>Int J Environ Res Public Health, 19</i>(14), 8562. <a href="https://doi.org/10.3390/ijerph19148562" target="_blank" rel="noopener">doi:10.3390/ijerph19148562</a></li>
-      <li>Consiglio, Mazzetti &amp; Schaufeli (2021). Psychometric Properties of the Italian Version of the Burnout Assessment Tool (BAT). <i>Int J Environ Res Public Health, 18</i>(18), 9469. <a href="https://doi.org/10.3390/ijerph18189469" target="_blank" rel="noopener">doi:10.3390/ijerph18189469</a></li>
-      <li>Schaufeli, De Witte, Hakanen, Kaltiainen &amp; Kok (2023). How to assess severe burnout? Cutoff points for the Burnout Assessment Tool (BAT) based on three European samples. <i>Scand J Work Environ Health, 49</i>(4), 293–302. <a href="https://doi.org/10.5271/sjweh.4093" target="_blank" rel="noopener">doi:10.5271/sjweh.4093</a></li>
-      <li>Schaufeli, De Witte &amp; Desart (2019). Manual – Burnout Assessment Tool (BAT). KU Leuven.</li>
+      <li>Siegrist, Wege, Pühlhofer &amp; Wahrendorf (2009). A short generic measure of work stress in the era of globalization: effort-reward imbalance. <i>Int Arch Occup Environ Health, 82</i>(8), 1005–1013. <a href="https://doi.org/10.1007/s00420-008-0384-3" target="_blank" rel="noopener">doi:10.1007/s00420-008-0384-3</a></li>
+      <li>Siegrist, Li &amp; Montano (2014). Psychometric properties of the Effort-Reward Imbalance Questionnaire. Università di Düsseldorf (manuale dei punteggi).</li>
+      <li>Magnavita, Garbarino &amp; Siegrist (2012). The Use of Parsimonious Questionnaires in Occupational Health Surveillance: Psychometric Properties of the Short Italian Version of the Effort/Reward Imbalance Questionnaire. <i>Sci World J, 2012</i>, 372852. <a href="https://doi.org/10.1100/2012/372852" target="_blank" rel="noopener">doi:10.1100/2012/372852</a></li>
       <li>Andreassen, Griffiths, Hetland &amp; Pallesen (2012). Development of a work addiction scale. <i>Scand J Psychol, 53</i>(3), 265–272. <a href="https://doi.org/10.1111/j.1467-9450.2012.00947.x" target="_blank" rel="noopener">doi:10.1111/j.1467-9450.2012.00947.x</a></li>
       <li>Molino, Kovalchuk, Ghislieri &amp; Spagnoli (2022). Work Addiction Among Employees and Self-Employed Workers: An Investigation Based on the Italian Version of the Bergen Work Addiction Scale. <i>Eur J Psychol, 18</i>(3), 279–292. <a href="https://doi.org/10.5964/ejop.2607" target="_blank" rel="noopener">doi:10.5964/ejop.2607</a></li>
       <li>Falco, Girardi, De Carlo, Andreassen &amp; Dal Corso (2022). Work Addiction among Bank Employees in Italy: A Contribution to Validation of the Bergen Work Addiction Scale with a Focus on Measurement Invariance across Gender and Managerial Status. <i>Sustainability, 14</i>(21), 13714. <a href="https://doi.org/10.3390/su142113714" target="_blank" rel="noopener">doi:10.3390/su142113714</a></li>
-      <li>Cohen, Kamarck &amp; Mermelstein (1983). A global measure of perceived stress. <i>J Health Soc Behav, 24</i>(4), 385–396.</li>
+      <li>Cohen, Kamarck &amp; Mermelstein (1983). A global measure of perceived stress. <i>J Health Soc Behav, 24</i>(4), 385–396. <a href="https://doi.org/10.2307/2136404" target="_blank" rel="noopener">doi:10.2307/2136404</a></li>
       <li>Messineo &amp; Tosto (2024). Evaluation of the psychometric properties of the Italian version of the 10-item perceived stress scale in a sample of teachers. <i>Front Psychol, 14</i>, 1330789. <a href="https://doi.org/10.3389/fpsyg.2023.1330789" target="_blank" rel="noopener">doi:10.3389/fpsyg.2023.1330789</a></li>
     </ul>
-    <h3>Indicatori giornalieri e dati fisici</h3>
+    <h3>Check-in giornaliero</h3>
     <ul style="padding-left:18px;margin:0">
-      <li>Kristensen, Borritz, Villadsen &amp; Christensen (2005). The Copenhagen Burnout Inventory. <i>Work &amp; Stress, 19</i>(3), 192–207.</li>
-      <li>Griffiths (2005). Modello dei componenti della dipendenza.</li>
-      <li>Lennartsson, Jonsdottir &amp; Sjörs (2016). Low heart rate variability in patients with clinical burnout. <i>Int J Psychophysiol, 110</i>, 171–178. <a href="https://doi.org/10.1016/j.ijpsycho.2016.08.005" target="_blank" rel="noopener">doi:10.1016/j.ijpsycho.2016.08.005</a></li>
-      <li>Yulita, Idris &amp; Abdullah (2022). Psychosocial safety climate improves psychological detachment and relaxation during off-job recovery time to reduce emotional exhaustion: A multilevel shortitudinal study. <i>Scand J Psychol, 63</i>(1), 19–31. <a href="https://doi.org/10.1111/sjop.12789" target="_blank" rel="noopener">doi:10.1111/sjop.12789</a></li>
+      <li>Marcatto, Di Blas, Luis, Festa &amp; Ferrante (2022). The Perceived Occupational Stress Scale: A Brief Tool for Measuring Workers’ Perceptions of Stress at Work. <i>Eur J Psychol Assess, 38</i>(4), 293–306. <a href="https://doi.org/10.1027/1015-5759/a000677" target="_blank" rel="noopener">doi:10.1027/1015-5759/a000677</a></li>
+      <li>Griffiths (2005). A ‘components’ model of addiction within a biopsychosocial framework. <i>J Subst Use, 10</i>(4), 191–197. <a href="https://doi.org/10.1080/14659890500114359" target="_blank" rel="noopener">doi:10.1080/14659890500114359</a></li>
       <li>Lichtenstein, Malkenes, Sibbersen &amp; Hinze (2019). Work addiction is associated with increased stress and reduced quality of life: Validation of the Bergen Work Addiction Scale in Danish. <i>Scand J Psychol, 60</i>(2), 145–151. <a href="https://doi.org/10.1111/sjop.12506" target="_blank" rel="noopener">doi:10.1111/sjop.12506</a></li>
     </ul>
-    <p class="note">Gli indicatori giornalieri sono ispirati alle dimensioni di BAT e BWAS e al recupero dal lavoro. Non sono gli item validati e non producono una diagnosi. La ricaduta, una delle sette componenti della BWAS, si valuta solo nella scala periodica. La valutazione periodica usa invece gli item delle versioni italiane validate.</p>
+    <p class="note">Lo stress giornaliero usa i 4 item italiani della POS, che nell’originale si riferiscono agli ultimi 6 mesi: riferirli alla giornata è un adattamento dell’app, non ancora validato. Le frasi sulla work addiction sono ispirate alle dimensioni della BWAS e non sono gli item validati; la ricaduta, una delle sue sette componenti, si valuta solo nel questionario mensile.</p>
+    <h3>Stress lavoro-correlato e work addiction: perché insieme</h3>
+    <p class="note" style="margin:0 0 6px">Sono due cose diverse ma legate. Chi ha più work addiction riferisce in media più stress da lavoro (DeMott et al., 2023), e condizioni di lavoro più stressanti si accompagnano a più work addiction (Andreassen et al., 2018). Sono associazioni: non dicono quale delle due causi l’altra.</p>
+    <ul style="padding-left:18px;margin:0">
+      <li>Menghini &amp; Balducci (2024). The daily costs of workaholism: A within-individual investigation on blood pressure, emotional exhaustion, and sleep disturbances. <i>J Occup Health Psychol, 29</i>(4), 201–219. <a href="https://doi.org/10.1037/ocp0000383" target="_blank" rel="noopener">doi:10.1037/ocp0000383</a></li>
+      <li>Andreassen, Pallesen &amp; Torsheim (2018). Workaholism as a Mediator between Work-Related Stressors and Health Outcomes. <i>Int J Environ Res Public Health, 15</i>(1), 73. <a href="https://doi.org/10.3390/ijerph15010073" target="_blank" rel="noopener">doi:10.3390/ijerph15010073</a></li>
+      <li>Bereznowski, Atroszko &amp; Konarski (2023). Work addiction, work engagement, job burnout, and perceived stress: A network analysis. <i>Front Psychol, 14</i>, 1130069. <a href="https://doi.org/10.3389/fpsyg.2023.1130069" target="_blank" rel="noopener">doi:10.3389/fpsyg.2023.1130069</a></li>
+      <li>DeMott, Aziz, Wuensch &amp; Dolbier (2023). Labor of love, or love of labor? Psychological capital’s mitigating role in the relationship between workaholism and work stress. <i>Work, 74</i>(1), 341–352. <a href="https://doi.org/10.3233/WOR-210467" target="_blank" rel="noopener">doi:10.3233/WOR-210467</a></li>
+      <li>Atroszko, Kun, Buźniak et al. (2025). Perceived coworkers’ work addiction: Scale development and associations with one’s own workaholism, job stress, and job satisfaction in 85 cultures. <i>J Behav Addict, 14</i>(1), 246–262. <a href="https://doi.org/10.1556/2006.2025.00011" target="_blank" rel="noopener">doi:10.1556/2006.2025.00011</a></li>
+      <li>Magnavita, Tripepi &amp; Chiorri (2021). Telecommuting, Off-Time Work, and Intrusive Leadership in Workers’ Well-Being. <i>Int J Environ Res Public Health, 18</i>(7), 3330. <a href="https://doi.org/10.3390/ijerph18073330" target="_blank" rel="noopener">doi:10.3390/ijerph18073330</a></li>
+      <li>Aziz, Meier, Wuensch &amp; Dolbier (2023). Take a break! Leisure participation moderates the workaholism-work stress relationship. <i>Career Dev Q, 71</i>(4), 315–329. <a href="https://doi.org/10.1002/cdq.12336" target="_blank" rel="noopener">doi:10.1002/cdq.12336</a></li>
+      <li>Avanzi, Perinelli, Vignoli, Junker &amp; Balducci (2020). Unravelling Work Drive: A Comparison between Workaholism and Overcommitment. <i>Int J Environ Res Public Health, 17</i>(16), 5755. <a href="https://doi.org/10.3390/ijerph17165755" target="_blank" rel="noopener">doi:10.3390/ijerph17165755</a></li>
+    </ul>
+    <h3>Recupero e stressor quotidiani</h3>
+    <p class="note" style="margin:0 0 6px">L’Effort-Recovery Model è la base di «Il mio recupero»: lo sforzo pesa di più sulla salute quando manca il tempo per recuperare. Il Daily Inventory of Stressful Events è solo la cornice per i fattori della giornata: la scala non viene somministrata.</p>
+    <ul style="padding-left:18px;margin:0">
+      <li>Meijman &amp; Mulder (1998). Psychological aspects of workload. In Drenth, Thierry &amp; de Wolff (a cura di), <i>A Handbook of Work and Organizational Psychology, Vol. 2: Work Psychology</i> (pp. 5–33). Psychology Press. È l’Effort-Recovery Model. <a href="https://doi.org/10.4324/9780203765425-2" target="_blank" rel="noopener">doi:10.4324/9780203765425-2</a></li>
+      <li>Almeida, Wethington &amp; Kessler (2002). The Daily Inventory of Stressful Events: An Interview-Based Approach for Measuring Daily Stressors. <i>Assessment, 9</i>(1), 41–55. <a href="https://doi.org/10.1177/1073191102091006" target="_blank" rel="noopener">doi:10.1177/1073191102091006</a></li>
+    </ul>
+    <h3>Stress lavoro-correlato in azienda: contesto italiano</h3>
+    <p class="note" style="margin:0 0 6px">Strumento usato per valutare l’organizzazione del lavoro. Nell’app non c’è.</p>
+    <ul style="padding-left:18px;margin:0">
+      <li>Magnavita (2012). Validation of the Italian version of the HSE Indicator Tool. <i>Occup Med (Lond), 62</i>(4), 288–294. <a href="https://doi.org/10.1093/occmed/kqs025" target="_blank" rel="noopener">doi:10.1093/occmed/kqs025</a></li>
+      <li>Marcatto, Colautti, Larese Filon, Luis &amp; Ferrante (2014). The HSE Management Standards Indicator Tool: concurrent and construct validity. <i>Occup Med (Lond), 64</i>(5), 365–371. <a href="https://doi.org/10.1093/occmed/kqu038" target="_blank" rel="noopener">doi:10.1093/occmed/kqu038</a></li>
+    </ul>
+    <p class="note">Pausa è un prototipo di ricerca e non è uno strumento diagnostico. Riferimenti in gran parte verificati su PubMed (dicembre 2026).</p>
   </div>
   </div>
+  <button class="cta o" id="onbre">Rivedi l’introduzione</button>
   <button class="cta o" id="reset">Cancella i miei dati</button>
   </div>
 </section>
@@ -309,6 +372,28 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 </div></nav>
 
 <script>
+/* Funzioni attivabili (versione 1.3.0)
+   Qui si accendono e spengono intere parti dell’app. Con false il codice resta tutto al suo posto:
+   le parti vengono solo nascoste e non vengono eseguite. I dati già salvati (autorizzazioni simulate,
+   impostazioni di Pausa adattiva, pause nate da un suggerimento) restano in localStorage (chiave pausa3)
+   e nei backup, anche cifrati: semplicemente non vengono mostrati.
+
+   datiFisiologici – sonno, HRV e battito a riposo: dati di esempio, scheda «Dati fisici» nelle Statistiche,
+                     righe del calendario, avviso «Fatica accumulata, con poco sonno», e le autorizzazioni
+                     simulate ad Apple Salute, Health Connect e app di biofeedback.
+   pausaAdattiva   – promemoria quando il battito sale: impostazioni, simulatore, notifica simulata e
+                     schermata dei suggerimenti.
+
+   Come riaccendere una parte:
+     1. qui sotto metti true al posto di false;
+     2. ./strumenti/aggiorna.sh "nota"                         (porta la nuova versione in lavoro/index.html)
+     3. python3 strumenti/costruisci_pwa.py --versione X.Y.Z   (pacchetto da pubblicare, versione nuova)
+   Nell’HTML: data-funzione="nome" = visibile solo con la funzione accesa;
+              data-senza="nome"    = visibile solo con la funzione spenta (testo alternativo). */
+const FUNZIONI = Object.freeze({ datiFisiologici: false, pausaAdattiva: false });
+function applicaFunzioni(){
+ document.querySelectorAll("[data-funzione]").forEach(e=>e.toggleAttribute("data-spenta",!FUNZIONI[e.dataset.funzione]));
+ document.querySelectorAll("[data-senza]").forEach(e=>e.toggleAttribute("data-spenta",!!FUNZIONI[e.dataset.senza]))}
 /* Funzioni di base e costanti di data usate da tutto il resto */
 const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,"0");
 const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -317,9 +402,12 @@ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"
 const fmt=(v,d=1)=>Number(v).toFixed(d).replace(".",",");
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),CR=()=>!!(window.crypto&&crypto.subtle);
 /* Testi e contenuti: domande dei check-in, dimensioni, gesti del rituale, risposte della riflessione */
-const BQ=[[0,"Mi sono sentito/a esausto/a, mentalmente o fisicamente."],[4,"Dopo il lavoro sono riuscito/a a recuperare le energie."],[1,"Ho faticato a trovare interesse o senso in ciò che facevo."],[2,"Ho avuto difficoltà a restare concentrato/a."],[3,"Ho reagito in modo più emotivo del solito."]];
+/* Stress lavoro-correlato: i 4 item italiani della POS come in Marcatto et al. (2022), Tabella 1, con il solo punto finale aggiunto.
+   Adattamento dell’app, non validato: la scala si riferisce agli ultimi 6 mesi, qui alla giornata (lo dice la frase introduttiva, gli item non cambiano). Scala 1–5, punteggio = media. */
+const SQ=["Il mio lavoro è stressante.","Pensare al mio lavoro mi mette in agitazione.","Mentre lavoro mi sento sotto pressione.","Il mio lavoro ha effetti negativi sulla mia salute."].map((t,i)=>[i,t]);
+/* Etichette degli estremi: l’articolo le riporta solo in inglese (strongly disagree / strongly agree). Da confermare con gli autori. */
+const SE=["Totalmente in disaccordo","Totalmente d’accordo"];
 const AQ=["Il lavoro mi è rimasto in testa anche fuori dall’orario.","Ho sentito il bisogno di lavorare più del necessario.","Ho lavorato per allontanare ansia, colpa o malumore.","Quando non ho potuto lavorare mi sono sentito/a inquieto/a o irritabile.","Il lavoro ha tolto tempo a relazioni, svago o riposo."].map((t,i)=>[i,t]);
-const NB=["Esaurimento","Distanza mentale","Difficoltà cognitive","Difficoltà emotive","Recupero (più alto è meglio)"];
 const NA=["Pensiero costante","Bisogno di lavorare di più","Lavoro per regolare l’umore","Inquietudine senza lavoro","Conflitto con la vita personale"];
 const G=[["Lascia un punto di ripartenza",[["a1","Scrivi un’attività che non hai concluso","Annota ciò che è rimasto aperto, senza doverlo risolvere adesso.","Cosa è rimasto aperto?"],["a2","Annota il prossimo passo da fare domani","Un solo passo piccolo, da cui ripartire.","Domani ripartirò da…"],["a3","Svuota la mente dalle cose che non vuoi dimenticare","Scrivile qui: non devi più tenerle a mente.","Cosa non vuoi dimenticare?"]]],["Chiudi il tuo spazio di lavoro",[["b1","Chiudi le schede e i programmi di lavoro","Chiudi ciò che resta aperto sullo schermo."],["b2","Metti in silenzioso le notifiche lavorative","Solo se lo desideri."],["b3","Riordina la scrivania","Bastano pochi gesti."]]],["Segna il passaggio",[["c1","Cambia ambiente","Spostati in un’altra stanza o esci un momento."],["c2","Cambia abbigliamento","Un piccolo segnale che la giornata di lavoro è finita."],["c3","Fai una breve passeggiata","Anche pochi minuti, senza meta."],["c4","Prepara qualcosa da bere","Prenditi il tempo di farlo con calma."]]],["Dedica qualche minuto a te",[["d1","Fai qualche esercizio di stretching","Muovi con calma le parti del corpo che senti tese."],["d2","Ascolta una canzone","Una che ti piace, senza fare altro."],["d3","Leggi qualche pagina","Qualcosa che non c’entra con il lavoro."],["d4","Resta qualche minuto senza schermi","Lascia riposare gli occhi e la mente."],["d5","Scegli un’attività piacevole","Qualunque cosa ti faccia stare bene adesso."]]]];
 const GA={};
@@ -328,7 +416,7 @@ const FB={u:"Mi è stato utile",p:"Mi ha aiutato in parte",n:"Oggi non ne avevo 
 /* Dati dimostrativi (13 giorni di esempio, sonno, HRV, battito) */
 const SL=[7.1,6.8,7.2,7.5,6.9,6.5,7.0,6.2,5.8,5.4,5.9,5.2,5.5],HV=[60,57,59,62,56,54,57,50,46,43,45,41,42];
 const RH=[55,56,55,54,56,57,56,59,61,63,62,64,64];
-const BC=[[2,2,2,1,2,3,2,3,3,4,4,4,4],[1,2,1,1,2,2,2,2,3,3,3,4,4],[2,1,2,1,2,2,2,3,3,3,4,3,4],[1,1,2,1,2,2,2,2,3,3,3,3,4],[4,4,4,5,4,3,4,3,3,2,2,2,2]];
+const SC=[[2,2,2,2,2,3,3,3,3,4,4,4,4],[1,2,1,1,2,2,2,2,3,3,3,4,4],[2,2,2,1,3,2,3,3,4,3,4,4,5],[1,1,2,1,2,2,2,2,3,3,3,3,4]];
 const AC=[[2,2,3,2,2,3,3,3,3,4,3,4,4],[2,2,2,2,3,3,3,3,3,3,4,3,4],[1,2,2,1,2,2,2,3,3,3,3,4,4],[1,1,2,1,2,2,2,2,2,3,3,3,3],[2,2,2,2,2,3,3,3,3,4,3,4,4]];
 /* Stato dell’app: dati personali (T), unione con i dati dimostrativi (R), caricamento e salvataggio */
 const R={};
@@ -336,8 +424,10 @@ const R={};
 let VIEW="mine";
 const demoOn=()=>T.demo!==false,isDemo=()=>VIEW==="demo"&&demoOn();
 function rebuild(){Object.keys(R).forEach(k=>delete R[k]);
- if(isDemo()){for(let i=0;i<13;i++)R[iso(addD(now,i-13))]={demo:1,sl:SL[i],hv:HV[i],rh:RH[i],b:[5,8].includes(i)?null:BC.map(c=>c[i]),a:[0,1,2,7].includes(i)?null:AC.map(c=>c[i])};return}
- Object.entries(T.h||{}).forEach(([k,e])=>{if(e&&(e.b||e.a))R[k]={sl:null,hv:null,rh:null,b:e.b||null,a:e.a||null}})}
+ if(isDemo()){for(let i=0;i<13;i++)R[iso(addD(now,i-13))]={demo:1,sl:FUNZIONI.datiFisiologici?SL[i]:null,hv:FUNZIONI.datiFisiologici?HV[i]:null,rh:FUNZIONI.datiFisiologici?RH[i]:null,s:[5,8].includes(i)?null:SC.map(c=>c[i]),a:[0,1,2,7].includes(i)?null:AC.map(c=>c[i])};return}
+ Object.entries(T.h||{}).forEach(([k,e])=>{if(e&&(e.s||e.a))R[k]={sl:null,hv:null,rh:null,s:e.s||null,a:e.a||null}})}
+/* true finché ci sono dati di burnout da eliminare e la persona non ha confermato (17b-migrazione): nel frattempo non si salva nulla */
+let SOLO_LETTURA=false;
 let T={},sens=3.4;
 try{T=JSON.parse(localStorage.getItem("pausa3")||"{}")||{};if(T.sens){sens=+T.sens;$("sens").value=T.sens}}catch(e){T={}}
 T.auth=T.auth||{};
@@ -348,14 +438,14 @@ function srcBars(){const h=isDemo()?'<span><b>Dati di esempio.</b> Non sono tuoi
  ["sb-home","sb-cal","sb-stat"].forEach(i=>{const e=$(i);if(e){e.className="srcbar"+(isDemo()?" demo":"");e.innerHTML=h}})}
 function setView(v){VIEW=v==="demo"&&demoOn()?"demo":"mine";sync();if(CUR==="prof")menu();else view(CUR==="chk"?"home":CUR)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)setView(b.dataset.v)});
-function persist(){try{T.sens=sens;localStorage.setItem("pausa3",JSON.stringify(T))}catch(e){}}
+function persist(){if(SOLO_LETTURA)return;try{T.sens=sens;localStorage.setItem("pausa3",JSON.stringify(T))}catch(e){}}
 /* Tema chiaro, scuro e automatico */
-const TH={light:{"--bg": "#E9ECE2", "--card": "#F8F7F0", "--ink": "#1F2B26", "--mute": "#52625A", "--line": "#D1D8C8", "--sage": "#46705A", "--sage-d": "#33574A", "--soft": "#D8E1D2", "--blue": "#476883", "--warn": "#9B3B34", "--warn-bg": "#F0DDD8", "--sand": "#EFE7D5", "--line-c": "#7A8775", "--shadow": "none"},dark:{"--bg": "#141D19", "--card": "#1D2823", "--ink": "#E8EFEA", "--mute": "#A3B6AB", "--line": "#2F4038", "--sage": "#8FB39B", "--sage-d": "#A9C9B4", "--soft": "#273630", "--blue": "#8FAEC2", "--warn": "#E8A398", "--warn-bg": "#3A2522", "--sand": "#141D19", "--line-c": "#66796F", "--shadow": "none"}};
+const TH={light:{"--bg": "#E9ECE2", "--card": "#F8F7F0", "--ink": "#1F2B26", "--mute": "#52625A", "--line": "#D1D8C8", "--sage": "#46705A", "--sage-d": "#33574A", "--soft": "#D8E1D2", "--blue": "#476883", "--stress": "#A8651A", "--warn": "#9B3B34", "--warn-bg": "#F0DDD8", "--sand": "#EFE7D5", "--line-c": "#7A8775", "--shadow": "none"},dark:{"--bg": "#141D19", "--card": "#1D2823", "--ink": "#E8EFEA", "--mute": "#A3B6AB", "--line": "#2F4038", "--sage": "#8FB39B", "--sage-d": "#A9C9B4", "--soft": "#273630", "--blue": "#8FAEC2", "--stress": "#D9A441", "--warn": "#E8A398", "--warn-bg": "#3A2522", "--sand": "#141D19", "--line-c": "#66796F", "--shadow": "none"}};
 function applyTheme(m){const r=document.documentElement;Object.keys(TH.light).forEach(k=>r.style.removeProperty(k));r.style.colorScheme="";
  if(m==="auto")r.removeAttribute("data-theme");else{r.setAttribute("data-theme",m);Object.entries(TH[m]).forEach(([k,v])=>r.style.setProperty(k,v));r.style.colorScheme=m}
  document.querySelectorAll("[data-th]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.th===m)))}
 /* Calcoli sugli indicatori (punteggi, medie degli ultimi giorni) */
-const bs=r=>r&&r.b?(r.b[0]+r.b[1]+r.b[2]+r.b[3]+6-r.b[4])/5:null;
+const ss=r=>r&&r.s?r.s.reduce((s,v)=>s+v,0)/4:null;
 const as=r=>r&&r.a?r.a.reduce((s,v)=>s+v,0)/5:null;
 const keys=()=>Object.keys(R).sort();
 const MIN_N=3,WIN=7,BASE_N=14;
@@ -363,7 +453,7 @@ const MIN_N=3,WIN=7,BASE_N=14;
 function recent(f){const from=iso(addD(now,-(WIN-1))),v=keys().filter(k=>k>=from&&k<=TODAY).map(k=>f(R[k])).filter(x=>x!==null);return{n:v.length,avg:v.length>=MIN_N?v.slice(-3).reduce((s,x)=>s+x,0)/3:null}}
 /* Andamento personale: solo con almeno 14 check-in, esclusi i 3 più recenti */
 function baseline(f){const v=keys().filter(k=>k<=TODAY).map(k=>f(R[k])).filter(x=>x!==null);if(v.length<BASE_N)return null;const p=v.slice(0,-3);return p.reduce((s,x)=>s+x,0)/p.length}
-function sleep3(){const from=iso(addD(now,-(WIN-1))),v=keys().filter(k=>k>=from).reverse().map(k=>R[k].sl).filter(x=>x!=null).slice(0,3);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null}
+function sleep3(){if(!FUNZIONI.datiFisiologici)return null;const from=iso(addD(now,-(WIN-1))),v=keys().filter(k=>k>=from).reverse().map(k=>R[k].sl).filter(x=>x!=null).slice(0,3);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null}
 /* Disegno dei grafici (linee, barre, andamento) */
 /* Curva morbida (Catmull-Rom) per una serie di punti "x,y" */
 function curva(seg){const P=seg.map(p=>p.split(",").map(Number));if(P.length<2)return "";let d="M"+P[0][0]+","+P[0][1];
@@ -379,115 +469,126 @@ function plot(el,days,defs,bars,yl){
  defs.forEach(d=>{let seg=[];const fl=()=>{if(seg.length>1)o+=`<path class="ln" fill="none" stroke="${d.c}" stroke-width="${d.w}" ${d.d?'stroke-dasharray="5 4"':""} d="${curva(seg)}"/>`;else if(seg.length)o+=`<circle cx="${seg[0].split(",")[0]}" cy="${seg[0].split(",")[1]}" r="3" fill="${d.c}"/>`;seg=[]};days.forEach((k,i)=>{const v=d.f(R[k]);v==null?fl():seg.push(x(i)+","+y(v,d.a,d.b))});fl()});
  if(yl)o+=`<text x="${W-Rr}" y="${Tp-2}" font-size="10" text-anchor="end" fill="var(--mute)">${yl[0]}</text><text x="${W-Rr}" y="${H-B-3}" font-size="10" text-anchor="end" fill="var(--mute)">${yl[1]}</text>`;
  o+=`<text x="${L}" y="${H-5}" font-size="11" fill="var(--mute)">14 giorni fa</text><text x="${W-Rr}" y="${H-5}" font-size="11" text-anchor="end" fill="var(--mute)">oggi</text>`;el.innerHTML=o}
+/* Barra di lettura comune a Home, Calendario e Statistiche: vuota a 1, piena a 5; verde verso 1, rosso verso 5 */
+function barra(v){const t=Math.round(Math.max(0,Math.min(1,(v-1)/4))*100);return `<div class="t" aria-hidden="true" style="height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:6px"><b style="display:block;height:100%;border-radius:6px;width:${Math.max(4,t)}%;background:var(--sage);background:color-mix(in oklch,var(--warn) ${t}%,var(--sage))"></b></div>`}
+const ESTR='<div class="estr" aria-hidden="true"><span>1 basso</span><i></i><span>5 alto</span></div>';
 const days14=()=>Array.from({length:14},(_,i)=>iso(addD(now,i-13)));
-const dB={f:bs,a:1,b:5,c:"var(--warn)",w:3},dA={f:as,a:1,b:5,c:"var(--blue)",w:3};
+const dS={f:ss,a:1,b:5,c:"var(--stress)",w:3},dA={f:as,a:1,b:5,c:"var(--blue)",w:3};
 const spark=v=>{const n=v.length,x=i=>10+i*380/Math.max(1,n-1),y=s=>72-(s-1)/4*64;return `<svg viewBox="0 0 400 80" width="100%" role="img" aria-label="Andamento della libertà dai pensieri di lavoro">${[1,3,5].map(s=>`<line x1="10" x2="390" y1="${y(s)}" y2="${y(s)}" stroke="var(--line)"/>`).join("")}<path class="ln" fill="none" stroke="var(--sage)" stroke-width="2.5" d="${curva(v.map((s,i)=>x(i)+","+y(s)))}"/>${v.map((s,i)=>`<circle cx="${x(i)}" cy="${y(s)}" r="3.5" fill="var(--sage)"/>`).join("")}</svg>`};
 /* Schermata Home: schede, avvisi e invito al momento di passaggio */
 const greet=()=>{const h=new Date().getHours();return h>=5&&h<13?"Buongiorno":h>=13&&h<18?"Buon pomeriggio":"Buonasera"};
 function home(){refreshDay();srcBars();$("hg").textContent=greet()+((T.prof||{}).nome?", "+T.prof.nome:"");
  const th=(T.h||{})[TODAY]||{};$("today").classList.toggle("hide",isDemo());
- $("today").innerHTML=`<span class="${th.b?"ok":""}">${th.b?"✓ Burnout registrato oggi":"Burnout: da registrare oggi"}</span><span class="${th.a?"ok":""}">${th.a?"✓ Dipendenza dal lavoro registrata oggi":"Dipendenza dal lavoro: da registrare oggi"}</span>`;
- const C=[["b","Burnout","Esaurimento, distanza mentale, difficoltà cognitive ed emotive, recupero.",bs],["a","Dipendenza dal lavoro","Pensiero costante, bisogno di lavorare, lavoro per regolare l’umore, conflitto con la vita personale.",as]];
- $("cats").innerHTML=C.map(([k,n,d,f])=>{const r=recent(f),v=r.avg,w=v!==null&&v>=sens,done=th[k];
+ const fatto=th.s&&th.a,parte=!fatto&&(th.s||th.a);
+ $("today").innerHTML=`<span class="${fatto?"ok":""}">${fatto?"✓ Check-in di oggi registrato":parte?"Check-in di oggi da completare: "+(th.s?"manca la work addiction":"manca lo stress"):"Check-in di oggi: da fare"}</span><button class="cta${fatto?" o":""}" id="chkgo" style="margin:0">${fatto?"Modifica il check-in di oggi":parte?"Completa il check-in":"Registra il check-in"}</button>`;
+ const C=[["s","Stress lavoro-correlato","Quanto il lavoro ti è sembrato stressante e ti ha messo sotto pressione.",ss],["a","Work addiction","Dipendenza dal lavoro: pensiero costante, bisogno di lavorare, lavoro per regolare l’umore, conflitto con la vita personale.",as]];
+ $("cats").innerHTML=C.map(([k,n,d,f])=>{const r=recent(f),v=r.avg,w=v!==null&&v>=sens;
   const pill=v===null?'<span class="pill ins">Dati insufficienti</span>':w?'<span class="pill w">Indicatore da monitorare</span>':'<span class="pill">Sotto la soglia provvisoria</span>';
   const cap=v===null?`Servono almeno ${MIN_N} check-in negli ultimi ${WIN} giorni per calcolare la media: finora ${r.n}.`:`Media degli ultimi 3 check-in degli ultimi ${WIN} giorni, scala 1–5. Soglia provvisoria: ${fmt(sens)}.`;
-  return `<div class="card"><div class="row"><h2 style="margin:0">${n}</h2>${pill}</div><div class="rowspark"><div class="num">${v===null?"–":fmt(v)+'<span class="unit">/5</span>'}</div>${mini(f,k==="b"?"var(--warn)":"var(--blue)")}</div><p class="note" style="margin:0">${cap} ${d}</p>${isDemo()?"":`<button class="cta${done?" o":""}" data-k="${k}">${done?"Modifica il check-in di oggi":"Registra oggi"}</button>`}</div>`}).join("");
+  return `<div class="card"><div class="row"><h2 style="margin:0">${n}</h2>${pill}</div><div class="rowspark"><div class="num">${v===null?"–":fmt(v)+'<span class="unit">/5</span>'}</div>${mini(f,k==="s"?"var(--stress)":"var(--blue)")}</div>${v===null?"":barra(v)+ESTR}<p class="note" style="margin:8px 0 0">${cap} ${d}</p></div>`}).join("");
  alerts();perDueUI()}
-$("cats").onclick=e=>{const k=e.target.dataset.k;if(k)openChk(k)};
+$("today").onclick=e=>{if(e.target.id==="chkgo")openChk()};
 function alerts(){recov();
  if(!$("nf").checked){$("alerts").innerHTML="";return}
- const rB=recent(bs),rA=recent(as),b=rB.avg,a=rA.avg,s0=sleep3(),s=s0===null?99:s0,bb=baseline(bs);let h="";
- if(b===null&&a===null){$("alerts").innerHTML=`<div class="card al"><h2>Ancora pochi dati</h2><p class="sub" style="margin:0">Per mostrare un indicatore servono almeno ${MIN_N} check-in negli ultimi ${WIN} giorni. Finora: ${rB.n} sul burnout e ${rA.n} sulla dipendenza dal lavoro.</p></div>`;return}
- if(b!==null&&b>=sens)h+=`<div class="card al w"><h2>${s<6.5?"Fatica accumulata, con poco sonno":"Indicatore da monitorare"}</h2><p class="sub" style="margin:0">${s<6.5?"Negli ultimi giorni affaticamento e sonno corto sono andati insieme. Prova a staccare puntuale stasera e a ritagliarti una pausa vera domani.":(bb!==null&&b>bb+.3?"La media dei tuoi ultimi check-in sull’affaticamento è più alta del tuo andamento abituale.":"La media dei tuoi ultimi check-in sull’affaticamento è sopra la soglia provvisoria.")+" Una breve respirazione o dieci minuti lontano dallo schermo possono aiutare."} Se la sensazione dura, parlane con il medico o con uno psicologo.</p></div>`;
+ const rB=recent(ss),rA=recent(as),b=rB.avg,a=rA.avg,s0=sleep3(),s=s0===null?99:s0,bb=baseline(ss);let h="";
+ if(b===null&&a===null){$("alerts").innerHTML=`<div class="card al"><h2>Ancora pochi dati</h2><p class="sub" style="margin:0">Per mostrare un indicatore servono almeno ${MIN_N} check-in negli ultimi ${WIN} giorni. Finora: ${rB.n} sullo stress e ${rA.n} sulla work addiction.</p></div>`;return}
+ if(b!==null&&b>=sens)h+=`<div class="card al w"><h2>${s<6.5?"Stress da lavoro, con poco sonno":"Indicatore da monitorare"}</h2><p class="sub" style="margin:0">${s<6.5?"Negli ultimi giorni stress da lavoro e sonno corto sono andati insieme. Prova a staccare puntuale stasera e a ritagliarti una pausa vera domani.":(bb!==null&&b>bb+.3?"La media dei tuoi ultimi check-in sullo stress è più alta del tuo andamento abituale.":"La media dei tuoi ultimi check-in sullo stress è sopra la soglia provvisoria.")+" Una breve respirazione o dieci minuti lontano dallo schermo possono aiutare."} Se la sensazione dura, parlane con il medico o con uno psicologo.</p></div>`;
  if(a!==null&&a>=sens)h+=`<div class="card al w"><h2>Il lavoro occupa molto spazio</h2><p class="sub" style="margin:0">Negli ultimi giorni il lavoro è rimasto presente anche fuori orario. Prova a fissare un’ora di fine giornata e a riservare un momento al riposo o a un’attività che ti piace.</p></div>`;
- if(!h){const miss=[b===null?"il burnout":"",a===null?"la dipendenza dal lavoro":""].filter(Boolean);h=`<div class="card al"><h2>Nessun valore sopra la soglia provvisoria</h2><p class="sub" style="margin:0">Negli ultimi check-in ${b!==null&&a!==null?"nessuno dei due indicatori ha":"l’indicatore disponibile non ha"} superato la soglia provvisoria.${miss.length?" Per "+miss.join(" e ")+" i dati sono ancora insufficienti.":""} È un indicatore esplorativo, non una valutazione: continua con i check-in se ti è utile.</p></div>`}
+ if(!h){const miss=[b===null?"lo stress":"",a===null?"la work addiction":""].filter(Boolean);h=`<div class="card al"><h2>Nessun valore sopra la soglia provvisoria</h2><p class="sub" style="margin:0">Negli ultimi check-in ${b!==null&&a!==null?"nessuno dei due indicatori ha":"l’indicatore disponibile non ha"} superato la soglia provvisoria.${miss.length?" Per "+miss.join(" e ")+" i dati sono ancora insufficienti.":""} È un indicatore esplorativo, non una valutazione: continua con i check-in se ti è utile.</p></div>`}
  $("alerts").innerHTML=h}
 $("nf").onchange=()=>{T.nf=$("nf").checked;persist();alerts()};
-function recov(){if(isDemo()){$("rec").classList.add("hide");return}const el=$("rec"),t=(T.h||{})[TODAY]||{},trig=(t.a&&t.a[0]>=4)||(t.xb&&(t.xb.f||[]).includes("Lavoro fuori orario"));
+function recov(){if(isDemo()){$("rec").classList.add("hide");return}const el=$("rec"),t=(T.h||{})[TODAY]||{},trig=(t.a&&t.a[0]>=4)||(t.c&&(t.c.f||[]).includes("Lavoro fuori orario"));
  el.classList.toggle("hide",!trig);if(!trig)return;
  el.innerHTML=`<h2>Un momento di passaggio</h2><p class="sub" style="margin:0">Hai raccontato che oggi il lavoro è rimasto nei tuoi pensieri anche dopo l’orario. Vuoi dedicare qualche minuto a creare un momento di passaggio?</p><button class="cta o" id="rgo">${(T.rit||{}).cfg?"Vai al tuo rituale":"Scopri Il mio recupero"}</button>`;$("rgo").onclick=()=>view("rec")}
-/* Check-in giornaliero (burnout e dipendenza dal lavoro) */
+/* Check-in giornaliero (stress lavoro-correlato e work addiction) */
 /* Check-in: oggi e i 6 giorni precedenti si possono aggiungere, modificare o eliminare */
 const EDIT_DAYS=7,editable=d=>d<=TODAY&&d>=iso(addD(now,-(EDIT_DAYS-1)));
 const dLabel=d=>new Date(d+"T12:00:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
-let cur="b",ans=[],F={},cd=TODAY,cfrom="home";
-function openChk(k,d,from){refreshDay();cur=k;cd=d||TODAY;cfrom=from||"home";ans=[];F={};
- const e=((T.h||{})[cd])||{},had=!!e[k],x=e["x"+k]||{};if(had)ans=e[k].slice();(x.f||[]).forEach(t=>F[t]=true);
+/* Un solo check-in al giorno: 4 item POS (s), 5 frasi sulla work addiction (a) e il contesto della giornata (c) */
+const CHK=[["s",SQ,SE],["a",AQ,["Per niente","Del tutto"]]],FATT=["Carico eccessivo","Conflitti con colleghi","Scadenze pressanti","Poca autonomia","Lavoro fuori orario"];
+let ans={s:[],a:[]},F={},cd=TODAY,cfrom="home";
+function openChk(d,from){refreshDay();cd=d||TODAY;cfrom=from||"home";F={};
+ const e=((T.h||{})[cd])||{},had=!!(e.s||e.a),x=e.c||{},past=cd!==TODAY;ans={s:(e.s||[]).slice(),a:(e.a||[]).slice()};(x.f||[]).forEach(t=>F[t]=true);
  $("msg").textContent="";$("whe").textContent="";["wh","br"].forEach(i=>$(i).removeAttribute("aria-invalid"));
  $("nt").value=x.nt||"";$("wh").value=x.wh!=null&&x.wh!==""?x.wh:9;$("br").value=x.br!=null&&x.br!==""?x.br:0.5;
- $("ct").textContent=k==="b"?"Check-in burnout":"Check-in dipendenza dal lavoro";
- const past=cd!==TODAY;$("cdt").classList.toggle("hide",!past&&!had);
- $("cdt").textContent=(past?`Giorno: ${dLabel(cd)}. Ricordare a distanza di giorni è meno preciso: rispondi come te lo ricordi.`:"")+(had?(past?" ":"")+"Stai modificando un check-in già salvato.":"");
+ $("ct").textContent=past?"Check-in":"Check-in di oggi";$("cdt").classList.toggle("hide",!past&&!had);
+ const g=past?"quel giorno":"oggi",manca=had?(!e.s?" Mancano le risposte sullo stress.":!e.a?" Mancano le risposte sulla work addiction.":""):"";
+ $("cdt").textContent=(past?`Giorno: ${dLabel(cd)}. Ricordare a distanza di giorni è meno preciso: rispondi come te lo ricordi.`:"")+(had?(past?" ":"")+"Stai modificando un check-in già salvato."+manca:"");
+ $("chi_s").textContent=`Pensa solo alla giornata di lavoro di ${g}. Quanto sei d’accordo con ciascuna frase?`;
+ $("chi_a").textContent=`Sempre pensando a ${g}: quanto ti riconosci in ciascuna frase?`;$("fleg").textContent=past?"Cosa ha pesato quel giorno?":"Cosa ha pesato oggi?";
  $("back").textContent=cfrom==="cal"?"← Calendario":"← Home";
  $("save").textContent=had?"Salva le modifiche":"Salva check-in";$("del").classList.toggle("hide",!had);
- $("items").innerHTML="";(k==="b"?BQ:AQ).forEach(([idx,t])=>{const d=document.createElement("div");d.className="q";d.dataset.i=idx;d.innerHTML=`<p id="q${idx}">${t}</p><div class="opt" role="radiogroup" aria-labelledby="q${idx}"></div><div class="ends" aria-hidden="true"><span>Per niente</span><span>Del tutto</span></div>`;const o=d.querySelector(".opt");
-  const pick=(i,foc)=>{ans[idx]=i;[...o.children].forEach((c,j)=>{const on=j+1===i;c.setAttribute("aria-checked",String(on));c.classList.toggle("on",on);c.tabIndex=on?0:-1;if(on&&foc)c.focus()});d.classList.remove("miss")};
-  for(let i=1;i<=5;i++){const b=document.createElement("button");b.type="button";b.textContent=i;b.setAttribute("role","radio");b.setAttribute("aria-label",i===1?"1, per niente":i===5?"5, del tutto":String(i));const on=ans[idx]===i;b.setAttribute("aria-checked",String(on));b.classList.toggle("on",on);b.tabIndex=on||(!ans[idx]&&i===1)?0:-1;b.onclick=()=>pick(i);o.appendChild(b)}
-  o.onkeydown=ev=>{const c=ans[idx]||0,m={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[ev.key];let n=null;if(m)n=Math.min(5,Math.max(1,(c||(m>0?0:6))+m));else if(ev.key==="Home")n=1;else if(ev.key==="End")n=5;if(n){ev.preventDefault();pick(n,true)}};
-  $("items").appendChild(d)});
- document.querySelectorAll(".bo").forEach(e=>e.classList.toggle("hide",k!=="b"));
- $("fac").innerHTML="";["Carico eccessivo","Conflitti con colleghi","Scadenze pressanti","Poca autonomia","Lavoro fuori orario"].forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",String(!!F[t]));if(F[t])b.classList.add("on");b.onclick=()=>{F[t]=!F[t];b.classList.toggle("on",F[t]);b.setAttribute("aria-pressed",String(F[t]))};$("fac").appendChild(b)});
+ CHK.forEach(([k,Q,E])=>{const h=$("items_"+k);h.innerHTML="";Q.forEach(([n,t])=>radioItem(h,k+n,t,1,5,E,()=>ans[k][n],v=>ans[k][n]=v))});
+ $("fac").innerHTML="";FATT.forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",String(!!F[t]));if(F[t])b.classList.add("on");b.onclick=()=>{F[t]=!F[t];b.classList.toggle("on",F[t]);b.setAttribute("aria-pressed",String(F[t]))};$("fac").appendChild(b)});
  view("chk")}
 const chkDone=()=>{if(cfrom==="cal"){sel=cd;view("cal")}else view("home")};
 $("back").onclick=chkDone;
 /* Ore: numeri tra 0 e 16 (lavoro) e tra 0 e 8 (pause), con le pause non superiori alle ore lavorate */
 function valHours(){const w=$("wh"),b=$("br"),err=[],num=x=>x.value.trim()===""?NaN:+x.value,wv=num(w),bv=num(b);[w,b].forEach(x=>x.removeAttribute("aria-invalid"));
  if(!(wv>=0&&wv<=16)){err.push("Le ore lavorate devono essere un numero tra 0 e 16.");w.setAttribute("aria-invalid","true")}
- if(cur==="b"){if(!(bv>=0&&bv<=8)){err.push("Le ore di pausa devono essere un numero tra 0 e 8.");b.setAttribute("aria-invalid","true")}else if(wv>=0&&bv>wv){err.push("Le ore di pausa non possono superare le ore lavorate.");b.setAttribute("aria-invalid","true")}}
+ if(!(bv>=0&&bv<=8)){err.push("Le ore di pausa devono essere un numero tra 0 e 8.");b.setAttribute("aria-invalid","true")}else if(wv>=0&&bv>wv){err.push("Le ore di pausa non possono superare le ore lavorate.");b.setAttribute("aria-invalid","true")}
  $("whe").textContent=err.join(" ");if(err.length){(w.getAttribute("aria-invalid")?w:b).focus();return null}
- return{wh:Math.round(wv*100)/100,br:cur==="b"?Math.round(bv*100)/100:null}}
+ return{wh:Math.round(wv*100)/100,br:Math.round(bv*100)/100}}
 $("save").onclick=()=>{refreshDay();
- const qs=[...$("items").children],miss=qs.filter(q=>!ans[+q.dataset.i]);qs.forEach(q=>q.classList.toggle("miss",!ans[+q.dataset.i]));
- if(miss.length){$("msg").textContent=`Rispondi a tutte e cinque le frasi per salvare: ${miss.length===1?"ne manca una":"ne mancano "+miss.length}.`;const f=miss[0].querySelector('[tabindex="0"]');if(f)f.focus();return}
+ const miss=[];CHK.forEach(([k,Q])=>Q.forEach(([n])=>{const q=$("items").querySelector(`[data-k="${k}${n}"]`),m=!ans[k][n];q.classList.toggle("miss",m);if(m)miss.push(q)}));
+ if(miss.length){$("msg").textContent=`Rispondi a tutte le ${SQ.length+AQ.length} frasi per salvare: ${miss.length===1?"ne manca una":"ne mancano "+miss.length}.`;const f=miss[0].querySelector('[tabindex="0"]');if(f)f.focus();return}
  const v=valHours();if(!v){$("msg").textContent="Controlla le ore inserite.";return}
  if(!editable(cd)){$("msg").textContent=`Questo giorno non si può più modificare: i check-in si aggiungono o modificano solo per gli ultimi ${EDIT_DAYS} giorni.`;return}
- T.h=T.h||{};const e=T.h[cd]=T.h[cd]||{};e[cur]=ans.slice(0,5);e["x"+cur]=cur==="b"?{wh:v.wh,br:v.br,f:Object.keys(F).filter(t=>F[t]),nt:$("nt").value}:{wh:v.wh,nt:$("nt").value};sync();persist();chkDone()};
-$("del").onclick=async()=>{const n=cur==="b"?"burnout":"dipendenza dal lavoro";
- if(!await ask({t:"Eliminare questo check-in?",x:`Verrà eliminato il check-in ${n} di ${dLabel(cd)}, con le eventuali note. Non si può annullare.`,ok:"Elimina"}))return;
- const e=(T.h||{})[cd];if(e){delete e[cur];delete e["x"+cur];if(!e.b&&!e.a)delete T.h[cd]}sync();persist();chkDone()};
+ T.h=T.h||{};T.h[cd]={s:ans.s.slice(0,SQ.length),a:ans.a.slice(0,AQ.length),c:{wh:v.wh,br:v.br,f:Object.keys(F).filter(t=>F[t]),nt:$("nt").value}};sync();persist();chkDone()};
+$("del").onclick=async()=>{
+ if(!await ask({t:"Eliminare questo check-in?",x:`Verrà eliminato tutto il check-in di ${dLabel(cd)}: risposte, ore, pause, fattori e note. Non si può annullare.`,ok:"Elimina"}))return;
+ if(T.h)delete T.h[cd];sync();persist();chkDone()};
 /* Calendario mensile e dettaglio del giorno */
+/* Giorni in cui restano solo ore, pause, fattori e note (per esempio dopo la migrazione) */
+function soloCtx(k){const c=isDemo()?null:((T.h||{})[k]||{}).c;if(!c)return '<p class="sub" style="margin:0">Nessun dato per questo giorno.</p>';
+ const v=[c.wh!=null?`ore lavorate ${fmt(c.wh)}`:"",c.br!=null?`pause ${fmt(c.br)} h`:"",(c.f||[]).length?c.f.map(esc).join(", ").toLowerCase():""].filter(Boolean).join(" · ");
+ return `<p class="sub" style="margin:0">Nessuna risposta registrata. Restano i dati di contesto${v?": "+v:""}.</p>${c.nt?`<p class="note" style="white-space:pre-line">Note: ${esc(c.nt)}</p>`:""}`}
 let sel=TODAY,cm=new Date(now.getFullYear(),now.getMonth(),1);
 function cal(){refreshDay();srcBars();
  const y=cm.getFullYear(),m=cm.getMonth();$("mt").textContent=cm.toLocaleDateString("it-IT",{month:"long",year:"numeric"});
  const off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
  let h=["L","M","M","G","V","S","D"].map(d=>`<div class="dh">${d}</div>`).join("")+"<div></div>".repeat(off);
  const mn=cm.toLocaleDateString("it-IT",{month:"long"});
- for(let d=1;d<=dim;d++){const k=y+"-"+pad(m+1)+"-"+pad(d),r=R[k],lab=`${d} ${mn}${k===TODAY?", oggi":""}${r&&r.b?", burnout registrato":""}${r&&r.a?", dipendenza dal lavoro registrata":""}${!r?", nessun dato":""}${r&&r.demo?", dati di esempio":""}`;h+=`<button class="day${k===TODAY?" td":""}${k===sel?" sel":""}" data-d="${k}" aria-label="${lab}" aria-pressed="${k===sel}"><span aria-hidden="true">${d}</span><span class="dots" aria-hidden="true">${r&&r.b?'<i style="background:var(--warn)"></i>':""}${r&&r.a?'<i style="background:var(--blue)"></i>':""}</span></button>`}
+ for(let d=1;d<=dim;d++){const k=y+"-"+pad(m+1)+"-"+pad(d),r=R[k],lab=`${d} ${mn}${k===TODAY?", oggi":""}${r&&r.s?", stress registrato":""}${r&&r.a?", work addiction registrata":""}${!r?", nessun dato":""}${r&&r.demo?", dati di esempio":""}`;h+=`<button class="day${k===TODAY?" td":""}${k===sel?" sel":""}" data-d="${k}" aria-label="${lab}" aria-pressed="${k===sel}"><span aria-hidden="true">${d}</span><span class="dots" aria-hidden="true">${r&&r.s?'<i style="background:var(--stress)"></i>':""}${r&&r.a?'<i style="background:var(--blue)"></i>':""}</span></button>`}
  $("grid").innerHTML=h;
  const r=R[sel],f=v=>v===null?"non registrato":fmt(v)+" su 5",dt=new Date(sel+"T12:00:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
- $("det").innerHTML=`<h2 style="text-transform:capitalize">${dt}</h2>`+(r?`<div class="bar"><div class="row"><span>Burnout</span><b>${f(bs(r))}</b></div></div><div class="bar"><div class="row"><span>Dipendenza dal lavoro</span><b>${f(as(r))}</b></div></div>${r.sl!=null||r.hv!=null?`<div class="bar"><div class="row"><span>Sonno</span><b>${r.sl==null?"–":fmt(r.sl)+" h"}</b></div></div><div class="bar"><div class="row"><span>HRV</span><b>${r.hv==null?"–":r.hv+" ms"}</b></div></div>`:""}`:`<p class="sub" style="margin:0">Nessun dato per questo giorno.</p>`);
+ $("det").innerHTML=`<h2 style="text-transform:capitalize">${dt}</h2>`+(r?`<div class="bar"><div class="row"><span>Stress lavoro-correlato</span><b>${f(ss(r))}</b></div>${r.s?barra(ss(r)):""}</div><div class="bar"><div class="row"><span>Work addiction</span><b>${f(as(r))}</b></div>${r.a?barra(as(r)):""}</div>${r.s||r.a?ESTR:""}${r.sl!=null||r.hv!=null?`<div class="bar"><div class="row"><span>Sonno</span><b>${r.sl==null?"–":fmt(r.sl)+" h"}</b></div></div><div class="bar"><div class="row"><span>HRV</span><b>${r.hv==null?"–":r.hv+" ms"}</b></div></div>`:""}`:soloCtx(sel));
  if(isDemo())$("det").innerHTML+='<p class="note">Nella vista di esempio non si registrano check-in: torna ai tuoi dati per farlo.</p>';
- else if(editable(sel)){const e=(T.h||{})[sel]||{},bt=(k,n)=>`<button class="cta${e[k]?" o":""}" data-ck="${k}">${e[k]?"Modifica":"Registra"} ${n}</button>`;$("det").innerHTML+=bt("b","burnout")+bt("a","dipendenza dal lavoro")}
+ else if(editable(sel)){const e=(T.h||{})[sel]||{},ok=e.s&&e.a;$("det").innerHTML+=`<button class="cta${ok?" o":""}" data-ck="1">${ok?"Modifica il check-in":e.s||e.a?"Completa il check-in":"Registra il check-in"}</button>`}
  else if(sel<TODAY)$("det").innerHTML+=`<p class="note">I check-in si possono aggiungere o modificare solo per gli ultimi ${EDIT_DAYS} giorni.</p>`;
- plot($("tr"),days14(),[dB,dA],false,["5","1"])}
-$("det").onclick=e=>{const b=e.target.closest("[data-ck]");if(b)openChk(b.dataset.ck,sel,"cal")};
+ plot($("tr"),days14(),[dS,dA],false,["5","1"])}
+$("det").onclick=e=>{const b=e.target.closest("[data-ck]");if(b)openChk(sel,"cal")};
 $("grid").onclick=e=>{const b=e.target.closest("[data-d]");if(b){sel=b.dataset.d;cal();const n=$("grid").querySelector(`[data-d="${sel}"]`);if(n)n.focus()}};
 $("pm").onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()-1,1);cal()};
 $("nm").onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);cal()};
 /* Statistiche: riepilogo settimanale, barre per dimensione, battito a riposo */
-function dims(c,names,inv){const col=(v,x)=>{const t=Math.round(Math.max(0,Math.min(1,((x?6-v:v)-1)/4))*100);return "background:var(--sage);background:color-mix(in oklch,var(--warn) "+t+"%,var(--sage))"};const ks=keys().filter(k=>R[k][c]),rec=ks.slice(-7),pre=ks.slice(0,-7);
+function dims(c,names,g){const val=g||((r,i)=>r[c][i]);const ks=keys().filter(k=>R[k][c]),rec=ks.slice(-7),pre=ks.slice(0,-7);
  if(!ks.length)return '<p class="note">Nessun check-in ancora.</p>';
- return `<p class="note" style="margin:0">Media degli ultimi ${rec.length} check-in${pre.length?(pre.length===1?", confrontata con il check-in precedente":`, confrontata con i ${pre.length} check-in precedenti`):""}.</p>`+names.map((nm,i)=>{const m=a=>a.length?a.reduce((s,k)=>s+R[k][c][i],0)/a.length:null,a=m(rec),b=m(pre);return `<div class="bar"><div class="row"><span>${nm}</span><b>${a===null?"–":fmt(a)}</b></div><div class="t"><b style="width:${(a||0)/5*100}%;${col(a||1,i===inv)}"></b></div><div class="note" style="margin:2px 0 0">${b===null?"Nessun check-in precedente per il confronto":"Check-in precedenti: "+fmt(b)}</div></div>`}).join("")}
+ return `<p class="note" style="margin:0">Media degli ultimi ${rec.length} check-in${pre.length?(pre.length===1?", confrontata con il check-in precedente":`, confrontata con i ${pre.length} check-in precedenti`):""}.</p>`+names.map((nm,i)=>{const m=a=>a.length?a.reduce((s,k)=>s+val(R[k],i),0)/a.length:null,a=m(rec),b=m(pre);return `<div class="bar"><div class="row"><span>${nm}</span><b>${a===null?"–":fmt(a)}</b></div>${a===null?"":barra(a)}<div class="note" style="margin:2px 0 0">${b===null?"Nessun check-in precedente per il confronto":"Check-in precedenti: "+fmt(b)}</div></div>`}).join("")}
+/* Valori dei 14 giorni anche come tabella: il grafico da solo non basta a chi usa un lettore di schermo */
+function tabella(d14){const g=d14.filter(k=>R[k]&&(R[k].s||R[k].a)).reverse(),c=v=>v===null?"–":fmt(v);
+ $("ch3t").innerHTML=g.length?`<details class="val"><summary>Vedi i valori giorno per giorno</summary><table><thead><tr><th scope="col">Giorno</th><th scope="col">Stress</th><th scope="col">Work addiction</th></tr></thead><tbody>${g.map(k=>`<tr><th scope="row">${dShort(k)}</th><td>${c(ss(R[k]))}</td><td>${c(as(R[k]))}</td></tr>`).join("")}</tbody></table></details>`:""}
 function stat(){refreshDay();srcBars();wk();
- const d14=days14(),fis=keys().some(k=>R[k].sl!=null||R[k].hv!=null||R[k].rh!=null);
- plot($("ch3"),d14,[dB,dA],false,["5","1"]);
+ const d14=days14(),fis=FUNZIONI.datiFisiologici&&keys().some(k=>R[k].sl!=null||R[k].hv!=null||R[k].rh!=null);
+ plot($("ch3"),d14,[dS,dA],false,["5","1"]);
  $("fis").classList.toggle("hide",!fis);
  $("fisn").textContent=fis?"Dati di esempio: nel prototipo non ci sono ancora misurazioni reali di sonno, HRV e battito.":"Nessuna fonte collegata. Nel prototipo sonno, HRV e battito a riposo esistono solo nella vista di esempio: le connessioni in Profilo › Autorizzazioni sono simulate e non importano dati.";
  if(fis){plot($("ch1"),d14,[],true,["10 h","0 h"]);plot($("ch2"),d14,[{f:r=>r&&r.hv,a:30,b:70,c:"var(--sage)",w:2.5}],false,["70 ms","30 ms"]);stRh()}
- const hi=[],lo=[];keys().forEach(k=>{const v=bs(R[k]);if(v!==null)(v>=sens?hi:lo).push(R[k])});
+ const hi=[],lo=[];keys().forEach(k=>{const v=ss(R[k]);if(v!==null)(v>=sens?hi:lo).push(R[k])});
  const av=(a,p)=>{const v=a.map(r=>r[p]).filter(x=>x!=null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};
- const ok=[av(hi,"sl"),av(lo,"sl"),av(hi,"hv"),av(lo,"hv")].every(x=>x!==null);$("corr").textContent=(ok?`Nei giorni con burnout alto hai dormito in media ${fmt(av(hi,"sl"))} h (negli altri ${fmt(av(lo,"sl"))} h) e la tua HRV era ${Math.round(av(hi,"hv"))} ms contro ${Math.round(av(lo,"hv"))} ms. `:"Per confrontare sonno e HRV servono giorni con questi dati: con i soli check-in non sono ancora disponibili. ")+`Sono associazioni, non cause. Nella letteratura l’HRV distingue poco il burnout non clinico dall’assenza di burnout (Lennartsson et al., 2016): va letta come indicatore esplorativo.`;
- $("db").innerHTML=dims("b",NB,4);$("da").innerHTML=dims("a",NA,-1)}
+ const ok=[av(hi,"sl"),av(lo,"sl"),av(hi,"hv"),av(lo,"hv")].every(x=>x!==null);$("corr").textContent=(ok?`Nei giorni con stress alto hai dormito in media ${fmt(av(hi,"sl"))} h (negli altri ${fmt(av(lo,"sl"))} h) e la tua HRV era ${Math.round(av(hi,"hv"))} ms contro ${Math.round(av(lo,"hv"))} ms. `:"Per confrontare sonno e HRV servono giorni con questi dati: con i soli check-in non sono ancora disponibili. ")+`Sono associazioni, non cause: vanno lette come indicatori esplorativi.`;
+ tabella(d14);perGraf();
+ $("ds").innerHTML=dims("s",["Media dei 4 item"],ss);$("da").innerHTML=dims("a",NA)}
 function wk(){
- const ds=Array.from({length:7},(_,i)=>iso(addD(now,i-6))),ps=Array.from({length:7},(_,i)=>iso(addD(now,i-13))),cur=ds.filter(k=>R[k]&&R[k].b),pre=ps.filter(k=>R[k]&&R[k].b);
+ const ds=Array.from({length:7},(_,i)=>iso(addD(now,i-6))),ps=Array.from({length:7},(_,i)=>iso(addD(now,i-13))),cur=ds.filter(k=>R[k]&&R[k].s),pre=ps.filter(k=>R[k]&&R[k].s);
  const m=(a,f)=>a.length?a.reduce((s,k)=>s+f(R[k]),0)/a.length:null,h="<h2>Riepilogo della settimana</h2>";
- if(cur.length<4){$("wk").innerHTML=h+`<p class="sub" style="margin:0">Servono almeno 4 giorni di check-in burnout negli ultimi 7 per un riepilogo affidabile. Finora: ${cur.length}.</p>`;return}
- const L=[],bn=m(cur,bs),bp=pre.length>=3?m(pre,bs):null;
- if(bp!==null){const d=bn-bp,t=`(${fmt(bn)} contro ${fmt(bp)})`;L.push(Math.abs(d)<.3?`L’indicatore di burnout è rimasto simile alla settimana precedente ${t}.`:d>0?`L’indicatore di burnout è stato più alto della settimana precedente ${t}.`:`L’indicatore di burnout è stato più basso della settimana precedente ${t}.`)}
- else L.push(`Indicatore medio di burnout della settimana: ${fmt(bn)} su 5.`);
+ if(cur.length<4){$("wk").innerHTML=h+`<p class="sub" style="margin:0">Servono almeno 4 giorni di check-in sullo stress negli ultimi 7 per un riepilogo affidabile. Finora: ${cur.length}.</p>`;return}
+ const L=[],bn=m(cur,ss),bp=pre.length>=3?m(pre,ss):null;
+ if(bp!==null){const d=bn-bp,t=`(${fmt(bn)} contro ${fmt(bp)})`;L.push(Math.abs(d)<.3?`L’indicatore di stress è rimasto simile alla settimana precedente ${t}.`:d>0?`L’indicatore di stress è stato più alto della settimana precedente ${t}.`:`L’indicatore di stress è stato più basso della settimana precedente ${t}.`)}
+ else L.push(`Indicatore medio di stress della settimana: ${fmt(bn)} su 5.`);
  const ca=cur.filter(k=>R[k].a),pa=pre.filter(k=>R[k].a);
  if(ca.length>=3&&pa.length>=3){const d=m(ca,r=>r.a[0])-m(pa,r=>r.a[0]);if(d>=.4)L.push("Questa settimana hai segnalato più difficoltà a staccare dal lavoro.");else if(d<=-.4)L.push("Questa settimana hai segnalato meno difficoltà a staccare dal lavoro.")}
- const xs=isDemo()?[]:ds.map(k=>T.h&&T.h[k]&&T.h[k].xb).filter(Boolean);
+ const xs=isDemo()?[]:ds.map(k=>T.h&&T.h[k]&&T.h[k].c).filter(Boolean);
  const W=xs.filter(x=>typeof x.wh==="number"),Bp=W.filter(x=>typeof x.br==="number");
  if(W.length>=3){const wh=W.reduce((s,x)=>s+x.wh,0)/W.length,br=Bp.length?Bp.reduce((s,x)=>s+x.br,0)/Bp.length:null,c={};L.push(`Nei giorni registrati hai lavorato in media ${fmt(wh)} h${br===null?"":` con ${fmt(br)} h di pausa`}.`);
   xs.forEach(x=>(x.f||[]).forEach(f=>c[f]=(c[f]||0)+1));const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];if(top)L.push(`Il fattore che hai indicato più spesso: ${top[0].toLowerCase()} (${top[1]} giorni su ${xs.length}).`)}
@@ -495,25 +596,29 @@ function wk(){
  const k=iso(addD(now,-((now.getDay()+6)%7))),sv=(T.wk||{})[k]||"";
  $("wk").innerHTML=h+(cur.some(x=>R[x].demo)?'<p class="note" style="margin:0 0 8px">Esempio con dati dimostrativi.</p>':"")+`<ul style="padding-left:18px;margin:0">${L.map(x=>"<li>"+x+"</li>").join("")}</ul>${isDemo()?"":`<label class="l" for="wq">Che cosa vorresti cambiare la prossima settimana?</label><textarea id="wq" rows="2">${esc(sv)}</textarea><button class="cta o" id="wqs">Salva</button>`}<p class="note">Sono osservazioni sui tuoi dati, non cause né diagnosi.</p>`;
  if($("wqs"))$("wqs").onclick=()=>{T.wk=T.wk||{};T.wk[k]=$("wq").value;persist();$("wqs").textContent="Salvato"}}
-function stRh(){plot($("rh"),days14(),[{f:r=>r&&r.rh,a:45,b:75,c:"var(--blue)",w:2.5}],false,["75 bpm","45 bpm"]);const v=keys().map(k=>R[k].rh).filter(x=>x!=null).sort((a,b)=>a-b);$("rhn").textContent=v.length?`Valore abituale nei dati di esempio: ${Math.round(v[Math.floor(v.length/2)])} bpm a riposo (mediana). È un dato diverso dall’HRV. Un battito più alto, da solo, non indica stress o burnout.`:"Nessuna misurazione del battito a riposo."}
+function stRh(){plot($("rh"),days14(),[{f:r=>r&&r.rh,a:45,b:75,c:"var(--blue)",w:2.5}],false,["75 bpm","45 bpm"]);const v=keys().map(k=>R[k].rh).filter(x=>x!=null).sort((a,b)=>a-b);$("rhn").textContent=v.length?`Valore abituale nei dati di esempio: ${Math.round(v[Math.floor(v.length/2)])} bpm a riposo (mediana). È un dato diverso dall’HRV. Un battito più alto, da solo, non indica stress.`:"Nessuna misurazione del battito a riposo."}
 /* ---------- Valutazione periodica ----------
    Item delle versioni italiane validate, riportati come nelle fonti (uniformato solo il punto finale):
-   BAT-12: Mazzetti et al. (2022), Appendice A, Tabella A1. Due item (contrassegnati nella fonte) provengono
-   dal BAT-23 italiano e differiscono dal BAT-12 inglese.
    BWAS: item italiani da Molino et al. (2022), Tabella 2; periodo di riferimento "nell’ultimo anno" e scala 1–5
    da Falco et al. (2022). La frase introduttiva in italiano è dell’app.
    PSS-10: item italiani da Messineo e Tosto (2024), Tabella 3; scala 0–4, item 4, 5, 7, 8 invertiti.
-   Le istruzioni introduttive di BAT-12 sono formulate dall’app: le fonti indicano solo "frequenza, da 1 mai a 5 sempre". */
+   ERI-S: versione italiana ufficiale a 16 item (Siegrist, Università di Düsseldorf, 22.11.2012), con un solo refuso corretto
+   nell’item 8 ("gli forzi" → "gli sforzi"). Ordine delle risposte salvate: ERI1–ERI10, poi OC1–OC6. Punteggi come nel manuale
+   (Siegrist, Li e Montano, 2014): da 1 totalmente in disaccordo a 4 totalmente in accordo; ERI5, ERI6, ERI7 e OC3 invertiti (5 − risposta);
+   sforzo = ERI1–3 (3–12), ricompensa = ERI4–10 (7–28), overcommitment = OC1–6 (6–24);
+   rapporto sforzo/ricompensa = k × sforzo / ricompensa, con k = 7/3 perché gli item sono 7 contro 3. 1 = equilibrio; non è una soglia clinica.
+   Le valutazioni salvate senza ERI-S (versioni precedenti) restano valide. */
 const PER_DAYS=28;
-const BAT12=[["e","Al lavoro mi sento mentalmente esausto/a."],["e","Dopo una giornata di lavoro, per me è difficile recuperare le energie."],["e","Al lavoro mi sento fisicamente esausto/a."],["d","Ho difficoltà a provare un qualche entusiasmo per il mio lavoro."],["d","Provo una forte avversione per il mio lavoro."],["d","Sono scettico/a rispetto al significato che il mio lavoro ha per gli altri."],["m","Al lavoro mi sento incapace di controllare le mie emozioni."],["m","Al lavoro mi capita di arrabbiarmi o sentirmi triste senza sapere perché."],["m","Al lavoro mi capita di avere delle reazioni esagerate senza volerlo."],["c","Al lavoro faccio fatica a mantenere l’attenzione."],["c","Quando lavoro ho difficoltà a pensare con lucidità."],["c","Al lavoro faccio degli errori perché penso ad altro."]];
-const BATD={e:"Esaurimento",d:"Distanza mentale",m:"Difficoltà emotive",c:"Difficoltà cognitive"};
 const BWAS7=["Ha pensato a come avrebbe potuto riservare più tempo per il lavoro?","Ha trascorso molto più tempo a lavorare di quanto inizialmente aveva previsto?","Ha lavorato per ridurre i sensi di colpa, ansia, impotenza e depressione?","Ha ricevuto il consiglio dalle persone che la circondano di ridurre il proprio carico lavorativo senza prestargli ascolto?","Si è sentito stressato se le è stato proibito di lavorare?","Ha dato minore importanza ai suoi hobby, attività del tempo libero ed esercizio fisico a causa del lavoro?","Ha lavorato così tanto che ciò ha influenzato negativamente la sua salute?"];
 const PSS10=["Nell’ultimo mese, con che frequenza si è sentito fuori di sé poiché è avvenuto qualcosa di inaspettato?","Nell’ultimo mese, con che frequenza ha avuto la sensazione di non essere in grado di avere controllo sulle cose importanti della sua vita?","Nell’ultimo mese, con che frequenza si è sentito nervoso o “stressato”?","Nell’ultimo mese, con che frequenza si è sentito fiducioso sulla sua capacità di gestire i suoi problemi personali?","Nell’ultimo mese, con che frequenza ha avuto la sensazione che le cose andassero come diceva lei?","Nell’ultimo mese, con che frequenza ha avuto la sensazione di non riuscire a star dietro a tutte le cose che doveva fare?","Nell’ultimo mese, con che frequenza ha avvertito di essere in grado di controllare ciò che la irrita nella sua vita?","Nell’ultimo mese, con che frequenza ha sentito di padroneggiare la situazione?","Nell’ultimo mese, con che frequenza è stato arrabbiato per cose che erano fuori dal suo controllo?","Nell’ultimo mese, con che frequenza ha avuto la sensazione che le difficoltà si stavano accumulando a un punto tale per cui non poteva superarle?"];
 const PSS_R=[3,4,6,7];
-/* Soglie provvisorie del BAT-12 totale (campione congiunto Paesi Bassi, Belgio, Finlandia): Schaufeli et al. (2023) */
-const BAT_CUT={o:2.54,r:2.96};
-function perScore(p){const m=a=>a.reduce((s,x)=>s+x,0)/a.length,sub={};Object.keys(BATD).forEach(k=>sub[k]=m(p.bat.filter((_,i)=>BAT12[i][0]===k)));const bt=m(p.bat),hi=p.bwas.filter(v=>v>=4).length;
- return{bt,sub,zone:bt>=BAT_CUT.r?"r":bt>=BAT_CUT.o?"o":"g",bw:m(p.bwas),hi,crit:hi>=4,pss:p.pss.reduce((s,v,i)=>s+(PSS_R.includes(i)?4-v:v),0)}}
+const ERI16=["Sono costantemente sotto pressione a causa dell’eccessivo carico di lavoro.","Ho molte interruzioni e interferenze durante il lavoro.","Nel corso degli ultimi anni, il mio lavoro è diventato sempre più impegnativo.","Sono trattato dai miei superiori o qualsiasi altra persona importante con il rispetto che merito.","Ho scarse possibilità di carriera.","Ho già provato o prevedo di provare cambiamenti spiacevoli nella mia situazione di lavoro.","Ho scarsa certezza sulla stabilità del mio posto di lavoro.","Considerati tutti gli sforzi ed i risultati raggiunti, godo del rispetto e del prestigio che merito.","Considerando l’impegno ed i risultati raggiunti, le mie prospettive di lavoro sono adeguate.","Considerati tutti i miei sforzi ed i risultati raggiunti, il mio stipendio / il mio reddito è adeguato.","Mi sento facilmente stressato dai ritmi di lavoro.","Appena mi alzo al mattino comincio a pensare ai miei problemi di lavoro.","Quando torno a casa, mi rilasso facilmente e “stacco” dai problemi del lavoro.","Le persone a me vicine dicono che mi sacrifico troppo per il lavoro.","Raramente riesco a non pensare ai miei problemi di lavoro; li ho ancora in mente quando vado a dormire.","Se rimando qualcosa che avrei dovuto fare nella giornata, non riesco più a dormire per la preoccupazione."];
+const ERI_R=[4,5,6,12],ERI_E=["Totalmente in disaccordo","In disaccordo","D’accordo","Totalmente in accordo"];
+function eriScore(e){const v=e.map((x,i)=>ERI_R.includes(i)?5-x:x),s=(a,b)=>v.slice(a,b).reduce((t,x)=>t+x,0),sf=s(0,3),ri=s(3,10);return{sf,ri,oc:s(10,16),er:7/3*sf/ri}}
+/* I tre questionari: chiave, item, minimo, massimo, etichette, come si nomina nei messaggi */
+const PERQ=()=>[["pss",PSS10,0,4,["Mai","Molto spesso"],"nella PSS-10"],["eri",ERI16,1,4,ERI_E,"nell’ERI-S"],["bwas",BWAS7,1,5,["Mai","Sempre"],"nella BWAS"]];
+function perScore(p){const m=a=>a.reduce((s,x)=>s+x,0)/a.length,hi=p.bwas.filter(v=>v>=4).length;
+ return{eri:p.eri?eriScore(p.eri):null,bw:m(p.bwas),hi,crit:hi>=4,pss:p.pss.reduce((s,v,i)=>s+(PSS_R.includes(i)?4-v:v),0)}}
 const perList=()=>(T.per||[]).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.ts-b.ts);
 const perLast=()=>{const l=perList();return l.length?l[l.length-1]:null};
 const dDiff=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
@@ -521,52 +626,72 @@ const perIsDue=()=>{const L=perLast();return !L||dDiff(L.d,TODAY)>=PER_DAYS};
 const dShort=d=>new Date(d+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"});
 function perNext(){const L=perLast();return !L?"Da fare":perIsDue()?"Da fare ora":"Prossima: "+dShort(iso(addD(new Date(L.d+"T12:00:00"),PER_DAYS)))}
 let PA=null,perFrom="prof";
-function radioItem(host,id,text,lo,hi,ends,get,set){const d=document.createElement("div");d.className="q";d.dataset.k=id;d.innerHTML=`<p id="pq_${id}">${text}</p><div class="opt" role="radiogroup" aria-labelledby="pq_${id}"></div><div class="ends" aria-hidden="true"><span>${ends[0]}</span><span>${ends[1]}</span></div>`;const o=d.querySelector(".opt");
+function radioItem(host,id,text,lo,hi,ends,get,set){const d=document.createElement("div");d.className="q";d.dataset.k=id;d.innerHTML=`<p id="pq_${id}">${text}</p><div class="opt" role="radiogroup" aria-labelledby="pq_${id}"></div><div class="ends" aria-hidden="true"><span>${ends[0]}</span><span>${ends[ends.length-1]}</span></div>`;const o=d.querySelector(".opt");if(hi-lo===3)o.classList.add("q4");
  const pick=(v,foc)=>{set(v);[...o.children].forEach((c,j)=>{const on=lo+j===v;c.setAttribute("aria-checked",String(on));c.classList.toggle("on",on);c.tabIndex=on?0:-1;if(on&&foc)c.focus()});d.classList.remove("miss")};
- for(let v=lo;v<=hi;v++){const b=document.createElement("button");b.type="button";b.textContent=v;b.setAttribute("role","radio");b.setAttribute("aria-label",v===lo?v+", "+ends[0].toLowerCase():v===hi?v+", "+ends[1].toLowerCase():String(v));const on=get()===v;b.setAttribute("aria-checked",String(on));b.classList.toggle("on",on);b.tabIndex=on||(get()==null&&v===lo)?0:-1;b.onclick=()=>pick(v);o.appendChild(b)}
+ for(let v=lo;v<=hi;v++){const b=document.createElement("button");b.type="button";b.textContent=v;b.setAttribute("role","radio");b.setAttribute("aria-label",ends.length>2?v+", "+ends[v-lo].toLowerCase():v===lo?v+", "+ends[0].toLowerCase():v===hi?v+", "+ends[1].toLowerCase():String(v));const on=get()===v;b.setAttribute("aria-checked",String(on));b.classList.toggle("on",on);b.tabIndex=on||(get()==null&&v===lo)?0:-1;b.onclick=()=>pick(v);o.appendChild(b)}
  o.onkeydown=ev=>{const c=get(),m={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[ev.key];let v=null;if(m)v=Math.min(hi,Math.max(lo,c==null?(m>0?lo:hi):c+m));else if(ev.key==="Home")v=lo;else if(ev.key==="End")v=hi;if(v!=null){ev.preventDefault();pick(v,true)}};
  host.appendChild(d)}
-function perStart(from){perFrom=from||"prof";PA={bat:Array(12).fill(null),bwas:Array(7).fill(null),pss:Array(10).fill(null)};view("per");perForm()}
-function perForm(){$("perh").textContent="Valutazione periodica";$("perback").textContent=perFrom==="home"?"← Home":"← Profilo";
+/* Bozza (T.bz): le risposte si salvano una per una e si ritrovano entro 3 giorni. Dopo si ricomincia, perché le domande
+   si riferiscono a un periodo che nel frattempo è cambiato. */
+const BZ_DAYS=3,conta=p=>PERQ().reduce((s,q)=>s+p[q[0]].filter(v=>v!=null).length,0),PERN=()=>PERQ().reduce((s,q)=>s+q[1].length,0);
+function bozza(){const b=T.bz;return b&&b.d<=TODAY&&dDiff(b.d,TODAY)<=BZ_DAYS&&conta(b)>0?b:null}
+const bzBtn=()=>{const b=bozza();return b?`Riprendi la valutazione (${conta(b)} di ${PERN()})`:"Inizia la valutazione"};
+function perStart(from){refreshDay();perFrom=from||"prof";const b=bozza();PA={};PERQ().forEach(q=>PA[q[0]]=b?b[q[0]].slice():Array(q[1].length).fill(null));view("per");perForm(b)}
+function perBozza(){const d=(T.bz||{}).d;T.bz={d:bozza()?d:TODAY};PERQ().forEach(q=>T.bz[q[0]]=PA[q[0]].slice());persist()}
+function perForm(b){$("perh").textContent="Valutazione periodica";$("perback").textContent=perFrom==="home"?"← Home":"← Profilo";
  const card=(k,t,src,ins)=>`<div class="card" role="group" aria-labelledby="ph_${k}"><h2 id="ph_${k}">${t}</h2><p class="note" style="margin:0 0 6px">${src}</p><p class="sub" style="margin:0">${ins}</p><div id="pi_${k}"></div></div>`;
- $("perb").innerHTML='<p class="sub">Tre questionari nelle versioni italiane validate, circa 5 minuti. I risultati restano su questo dispositivo e non sono una diagnosi.</p><p class="note cav" style="margin:-8px 0 16px">Le domande sono riportate come nelle versioni validate, senza modifiche: per questo alcune usano il «lei» e il maschile. Le frasi introduttive di ogni questionario sono invece dell’app.</p>'+
-  card("bat","Burnout · BAT-12","Burnout Assessment Tool, versione italiana a 12 item (Mazzetti et al., 2022).","Pensa al tuo lavoro. Con quale frequenza ti capita ciascuna di queste situazioni?")+
-  card("bwas","Dipendenza dal lavoro · BWAS","Bergen Work Addiction Scale, versione italiana (Molino et al., 2022; Falco et al., 2022).","Con quale frequenza, nell’ultimo anno…")+
+ $("perb").innerHTML=(b?`<div class="card al"><p class="sub" style="margin:0">Hai ripreso la valutazione iniziata il ${dShort(b.d)}: ${conta(b)} risposte su ${PERN()} sono già salvate.</p><button class="cta o" id="perNew">Ricomincia da capo</button></div>`:"")+'<p class="sub">Tre questionari in italiano, 33 domande, circa 6 minuti. Puoi interrompere e riprendere entro 3 giorni. I risultati restano su questo dispositivo e non sono una diagnosi.</p><p class="note cav" style="margin:-8px 0 16px">Le domande sono riportate come nelle versioni pubblicate, senza modifiche (nell’ERI-S è corretto solo un refuso): per questo alcune usano il «lei» e il maschile. Le frasi introduttive sono dell’app, tranne quella dell’ERI-S.</p>'+
   card("pss","Stress percepito · PSS-10","Perceived Stress Scale a 10 item, versione italiana (Messineo e Tosto, 2024).","Le domande riguardano pensieri e sensazioni dell’ultimo mese.")+
+  card("eri","Sforzo e ricompensa · ERI-S","Effort-Reward Imbalance, versione italiana breve a 16 item (Siegrist et al., 2009; Magnavita et al., 2012). © J. Siegrist, Università di Düsseldorf.","Per favore, indichi in che misura personalmente concorda con le seguenti affermazioni.</p><p class=\"note\" style=\"margin:6px 0 0\">"+ERI_E.map((x,i)=>"<span style=\"white-space:nowrap\">"+(i+1)+" = "+x.toLowerCase()+"</span>").join(" · "))+
+  card("bwas","Work addiction · BWAS","Bergen Work Addiction Scale, versione italiana (Molino et al., 2022; Falco et al., 2022).","Con quale frequenza, nell’ultimo anno…")+
   '<button class="cta" id="perSave">Vedi i risultati e salva</button><p class="err" id="perMsg" role="alert"></p>';
- BAT12.forEach(([_,t],i)=>radioItem($("pi_bat"),"bat"+i,t,1,5,["Mai","Sempre"],()=>PA.bat[i],v=>PA.bat[i]=v));
- BWAS7.forEach((t,i)=>radioItem($("pi_bwas"),"bwas"+i,t,1,5,["Mai","Sempre"],()=>PA.bwas[i],v=>PA.bwas[i]=v));
- PSS10.forEach((t,i)=>radioItem($("pi_pss"),"pss"+i,t,0,4,["Mai","Molto spesso"],()=>PA.pss[i],v=>PA.pss[i]=v));
- $("perSave").onclick=perSave}
-function perSave(){refreshDay();const miss={bat:[],bwas:[],pss:[]};Object.keys(miss).forEach(k=>PA[k].forEach((v,i)=>{const q=$("perb").querySelector(`[data-k="${k}${i}"]`);q.classList.toggle("miss",v==null);if(v==null)miss[k].push(q)}));
- const n=miss.bat.length+miss.bwas.length+miss.pss.length;
- if(n){const part=[[miss.bat.length,"nel BAT-12"],[miss.bwas.length,"nella BWAS"],[miss.pss.length,"nella PSS-10"]].filter(x=>x[0]).map(x=>x[0]+" "+x[1]).join(", ");$("perMsg").textContent=`${n===1?"Manca una risposta":"Mancano "+n+" risposte"}: ${part}.`;const f=(miss.bat[0]||miss.bwas[0]||miss.pss[0]).querySelector('[tabindex="0"]');if(f)f.focus();return}
- T.per=T.per||[];const rec={d:TODAY,ts:Date.now(),bat:PA.bat.slice(),bwas:PA.bwas.slice(),pss:PA.pss.slice()};T.per.push(rec);T.per=perList();persist();PA=null;perShow(rec.ts)}
+ PERQ().forEach(([k,Q,lo,hi,E])=>Q.forEach((x,i)=>radioItem($("pi_"+k),k+i,x,lo,hi,E,()=>PA[k][i],v=>{PA[k][i]=v;perBozza()})));
+ $("perSave").onclick=perSave;
+ if(b)$("perNew").onclick=async()=>{if(!await ask({t:"Ricominciare da capo?",x:"Le risposte già date verranno eliminate.",ok:"Ricomincia"}))return;delete T.bz;persist();perStart(perFrom)}}
+function perSave(){refreshDay();const miss=PERQ().map(([k,Q,,,,n])=>{const m=[];PA[k].forEach((v,i)=>{const q=$("perb").querySelector(`[data-k="${k}${i}"]`);q.classList.toggle("miss",v==null);if(v==null)m.push(q)});return[m,n]}).filter(x=>x[0].length),n=miss.reduce((s,x)=>s+x[0].length,0);
+ if(n){$("perMsg").textContent=`${n===1?"Manca una risposta":"Mancano "+n+" risposte"}: ${miss.map(x=>x[0].length+" "+x[1]).join(", ")}.`;const f=miss[0][0][0].querySelector('[tabindex="0"]');if(f)f.focus();return}
+ T.per=T.per||[];const rec={d:TODAY,ts:Date.now(),pss:PA.pss.slice(),eri:PA.eri.slice(),bwas:PA.bwas.slice()};T.per.push(rec);T.per=perList();delete T.bz;persist();PA=null;perShow(rec.ts)}
+/* Scheda dei risultati ERI-S; pr = punteggi della valutazione precedente, se c’è */
+function eriCard(e,pr,dlt){if(!e)return '<div class="card"><h2>Sforzo e ricompensa · ERI-S</h2><p class="sub" style="margin:0">Non compilata in questa valutazione: è stata aggiunta in seguito.</p></div>';
+ const r=(n,v,max,lo,d)=>`<div class="bar"><div class="row"><span>${n}</span><b>${v} <span class="note">su ${max}</span></b></div><div class="note" style="margin:2px 0 0">${d} Va da ${lo} a ${max}.</div></div>`,x=Math.round(e.er*100)/100;
+ return `<div class="card"><h2>Sforzo e ricompensa · ERI-S</h2><div class="num">${fmt(e.er,2)}</div><p class="sub" style="margin:6px 0 0">Rapporto tra sforzo e ricompensa. ${x>1?"È sopra 1: lo sforzo che descrivi supera la ricompensa.":x<1?"È sotto 1: la ricompensa che descrivi supera lo sforzo.":"È pari a 1: sforzo e ricompensa sono in equilibrio."}${dlt(e.er,pr&&pr.er,2)}</p>${r("Sforzo",e.sf,12,3,"Più alto, più il lavoro è impegnativo.")}${r("Ricompensa",e.ri,28,7,"Più alto, più ti senti riconosciuto/a: rispetto, carriera, stipendio, sicurezza.")}${r("Overcommitment",e.oc,24,6,"Più alto, più è difficile staccare dal lavoro. È un punteggio a parte, fuori dal rapporto.")}<p class="note cav">Il rapporto tiene conto del diverso numero di domande (3 sullo sforzo, 7 sulla ricompensa). Il valore 1 indica equilibrio, ma non è una soglia clinica.</p></div>`}
 function perShow(ts){const l=perList(),i=l.findIndex(x=>x.ts===ts);if(i<0)return;const p=l[i],r=perScore(p),pr=i>0?perScore(l[i-1]):null;PA=null;
  if(CUR!=="per")view("per");$("perback").textContent=perFrom==="home"?"← Home":"← Profilo";
  $("perh").textContent="Risultati del "+new Date(p.d+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
- const Z={g:["","Sotto la soglia di rischio",`Il punteggio medio è sotto ${fmt(BAT_CUT.o,2)}, il valore da cui gli autori della scala indicano un possibile rischio di burnout.`],o:[" w","Fascia di rischio",`Il punteggio medio è tra ${fmt(BAT_CUT.o,2)} e ${fmt(BAT_CUT.r-.01,2)}: per gli autori della scala è la fascia di un possibile rischio di burnout. Non è una diagnosi.`],r:[" w","Fascia elevata",`Il punteggio medio è pari o superiore a ${fmt(BAT_CUT.r,2)}: è la soglia che gli autori della scala usano per indicare un possibile burnout grave. Non è una diagnosi, ma è un buon motivo per parlarne con il medico o con uno psicologo.`]}[r.zone];
  const dlt=(a,b,d)=>b==null?"":` <span class="note">(${a-b>0?"+":""}${fmt(a-b,d)} rispetto alla valutazione precedente)</span>`;
- $("perb").innerHTML=`<div class="card"><div class="perh"><h2>Burnout · BAT-12</h2><span class="pill${Z[0]}">${Z[1]}</span></div><div class="num">${fmt(r.bt,2)}<span class="unit">/5</span></div><p class="sub" style="margin:6px 0 0">${Z[2]}${dlt(r.bt,pr&&pr.bt,2)}</p>
-  ${Object.keys(BATD).map(k=>`<div class="bar"><div class="row"><span>${BATD[k]}</span><b>${fmt(r.sub[k],2)}</b></div><div class="t"><b style="width:${(r.sub[k]-1)/4*100}%"></b></div></div>`).join("")}
-  <p class="note cav">Soglie provvisorie di Schaufeli et al. (2023), calcolate su lavoratori di Paesi Bassi, Belgio e Finlandia: non esistono ancora soglie italiane. Due item del BAT-12 italiano sono diversi da quelli della versione su cui sono state calcolate (Mazzetti et al., 2022). Per le singole dimensioni il BAT-12 non ha soglie: sono mostrate solo le medie, da 1 a 5.</p></div>
- <div class="card"><div class="perh"><h2>Dipendenza dal lavoro · BWAS</h2><span class="pill${r.crit?" w":""}">${r.crit?"Criterio soddisfatto":"Criterio non soddisfatto"}</span></div><div class="num">${r.hi}<span class="unit">/7</span></div><p class="sub" style="margin:6px 0 0">Hai risposto 4 o 5 a ${r.hi===1?"una frase":r.hi+" frasi"} su 7. Gli autori della scala considerano indicativo di dipendenza dal lavoro rispondere 4 o 5 ad almeno 4 frasi: il criterio ${r.crit?"è":"non è"} soddisfatto. È un criterio di ricerca, non una diagnosi.</p><p class="note">Media delle risposte: ${fmt(r.bw,2)} su 5${dlt(r.bw,pr&&pr.bw,2)}.</p></div>
- <div class="card"><h2>Stress percepito · PSS-10</h2><div class="num">${r.pss}<span class="unit">/40</span></div><p class="sub" style="margin:6px 0 0">Un punteggio più alto indica più stress percepito nell’ultimo mese.${dlt(r.pss,pr&&pr.pss,0)}</p><p class="note cav">Per la PSS-10 non ci sono soglie validate: è utile soprattutto per vedere come cambia nel tempo.</p></div>
- ${r.zone==="r"||r.crit?'<div class="card al w"><h2>Se ti riconosci in questi risultati</h2><p class="sub" style="margin:0">Questi questionari non fanno diagnosi, ma possono aiutarti ad aprire una conversazione. Se la fatica o il peso del lavoro durano, parlane con il medico o con uno psicologo.</p></div>':""}
+ $("perb").innerHTML=`<div class="card"><h2>Stress percepito · PSS-10</h2><div class="num">${r.pss}<span class="unit">/40</span></div><p class="sub" style="margin:6px 0 0">Un punteggio più alto indica più stress percepito nell’ultimo mese.${dlt(r.pss,pr&&pr.pss,0)}</p><p class="note cav">Per la PSS-10 non ci sono soglie validate: è utile soprattutto per vedere come cambia nel tempo.</p></div>
+ ${eriCard(r.eri,pr&&pr.eri,dlt)}
+ <div class="card"><div class="perh"><h2>Work addiction · BWAS</h2><span class="pill${r.crit?" w":""}">${r.crit?"Criterio soddisfatto":"Criterio non soddisfatto"}</span></div><div class="num">${r.hi}<span class="unit">/7</span></div><p class="sub" style="margin:6px 0 0">Hai risposto 4 o 5 a ${r.hi===1?"una frase":r.hi+" frasi"} su 7. Gli autori della scala considerano indicativo di work addiction rispondere 4 o 5 ad almeno 4 frasi: il criterio ${r.crit?"è":"non è"} soddisfatto. È un criterio di ricerca, non una diagnosi.</p><p class="note">Media delle risposte: ${fmt(r.bw,2)} su 5${dlt(r.bw,pr&&pr.bw,2)}.</p></div>
+ ${r.crit?'<div class="card al w"><h2>Se ti riconosci in questi risultati</h2><p class="sub" style="margin:0">Questi questionari non fanno diagnosi, ma possono aiutarti ad aprire una conversazione. Se la fatica o il peso del lavoro durano, parlane con il medico o con uno psicologo.</p></div>':""}
  <button class="cta o" id="perDel">Elimina questa valutazione</button>`;
  $("perDel").onclick=async()=>{if(!await ask({t:"Eliminare questa valutazione?",x:"Verranno eliminate le risposte e i risultati di questa valutazione. Non si può annullare.",ok:"Elimina"}))return;T.per=perList().filter(x=>x.ts!==ts);persist();perBack()};
  window.scrollTo(0,0);$("perh").focus({preventScroll:true})}
 function perBack(){PA=null;if(perFrom==="home")view("home");else{view("prof");prof("val");$("ph").focus({preventScroll:true})}}
 $("perback").onclick=()=>perBack();
 function pvUI(){const l=perList(),L=perLast();
- $("pvc").innerHTML=`<p class="note" style="margin:0 0 6px">Ogni 4 settimane: BAT-12 per il burnout, BWAS per la dipendenza dal lavoro e PSS-10 per lo stress percepito, nelle versioni italiane validate. Circa 5 minuti. Non è una diagnosi.</p>
+ $("pvc").innerHTML=`<p class="note" style="margin:0 0 6px">Ogni 4 settimane: PSS-10 per lo stress percepito, ERI-S per l’equilibrio tra sforzo e ricompensa nel lavoro e BWAS per la work addiction. Circa 6 minuti. Non è una diagnosi.</p>
  <p class="sub" style="margin:0">${L?`Ultima valutazione: ${new Date(L.d+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}. ${perIsDue()?"È il momento della prossima.":"Prossima dal "+new Date(iso(addD(new Date(L.d+"T12:00:00"),PER_DAYS))+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long"})+", ma puoi farla quando vuoi."}`:"Non hai ancora fatto una valutazione."}</p>
- <button class="cta" data-pv="start">Inizia la valutazione</button>
- ${l.length?`<div class="h3">Valutazioni fatte</div>${l.slice().reverse().map(p=>{const r=perScore(p);return `<button class="act" data-pv="open" data-ts="${p.ts}"><b>${new Date(p.d+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}</b><span class="note" style="display:block;margin:2px 0 0">BAT-12 ${fmt(r.bt,2)} · BWAS ${r.hi}/7 · PSS-10 ${r.pss}/40</span></button>`}).join("")}`:""}`}
+ <button class="cta" data-pv="start">${bzBtn()}</button>
+ ${l.length?`<div class="h3">Valutazioni fatte</div>${l.slice().reverse().map(p=>{const r=perScore(p);return `<button class="act" data-pv="open" data-ts="${p.ts}"><b>${new Date(p.d+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}</b><span class="note" style="display:block;margin:2px 0 0">PSS-10 ${r.pss}/40 · ERI-S ${r.eri?fmt(r.eri.er,2):"non compilata"} · BWAS ${r.hi}/7</span></button>`}).join("")}`:""}`}
 $("pvc").onclick=e=>{const b=e.target.closest("[data-pv]");if(!b)return;if(b.dataset.pv==="start")perStart("prof");else{perFrom="prof";perShow(+b.dataset.ts)}};
-function perDueUI(){const el=$("perdue");if(isDemo()||!perIsDue()){el.innerHTML="";return}const L=perLast();
- el.innerHTML=`<div class="card"><p class="eyebrow">Ogni 4 settimane</p><h2>Valutazione periodica</h2><p class="sub" style="margin:0">${L?"Sono passate almeno 4 settimane dall’ultima valutazione.":"Non l’hai ancora fatta."} Tre questionari validati, circa 5 minuti.</p><button class="cta o" data-pg="go">Inizia la valutazione</button></div>`}
+function perDueUI(){const el=$("perdue");if(isDemo()||!perIsDue()&&!bozza()){el.innerHTML="";return}const L=perLast();
+ el.innerHTML=`<div class="card"><p class="eyebrow">Ogni 4 settimane</p><h2>Valutazione periodica</h2><p class="sub" style="margin:0">${bozza()?"Hai una valutazione da finire.":L?"Sono passate almeno 4 settimane dall’ultima valutazione.":"Non l’hai ancora fatta."} Tre questionari, circa 6 minuti.</p><button class="cta o" data-pg="go">${bzBtn()}</button></div>`}
 $("perdue").onclick=e=>{if(e.target.closest("[data-pg]"))perStart("home")};
+
+/* Andamento dei questionari (Statistiche): un riquadro per punteggio, perché le scale sono diverse e non si possono sovrapporre */
+const PERDEMO=()=>[{d:iso(addD(now,-29)),ts:1,pss:[1,1,2,3,3,1,3,3,1,1],eri:[2,2,3,3,2,2,2,3,3,2,2,2,3,2,2,2],bwas:[2,2,1,2,1,2,2]},{d:iso(addD(now,-1)),ts:2,pss:[2,2,3,2,2,3,2,2,2,2],eri:[3,3,3,3,3,2,2,2,2,2,3,3,2,3,3,2],bwas:[3,3,2,3,2,4,3]}];
+function perGraf(){const tutte=isDemo()?PERDEMO():perList(),g={};tutte.forEach(p=>g[p.d]=p);const L=Object.values(g).slice(-8).map(p=>({d:p.d,r:perScore(p)})),h="<h2>Questionari ogni 4 settimane</h2>";
+ if(!L.length){$("pst").innerHTML=h+`<p class="sub" style="margin:0">Qui vedrai come cambiano PSS-10, ERI-S e BWAS da una valutazione all’altra. ${bozza()?"Hai una valutazione da finire: la trovi in Home.":"Non ne hai ancora fatta una."}</p>`;return}
+ const erMax=Math.max(2,...L.map(x=>x.r.eri?Math.ceil(x.r.eri.er):0)),S="var(--stress)",
+  Q=[["PSS-10","Stress percepito","Da 0 a 40. Più alto, più stress nell’ultimo mese.",r=>r.pss,0,40,0,S],["ERI-S","Rapporto sforzo/ricompensa","La linea tratteggiata è 1: sopra, lo sforzo supera la ricompensa.",r=>r.eri&&r.eri.er,0,erMax,2,S,1],["ERI-S","Overcommitment","Da 6 a 24. Più alto, più è difficile staccare dal lavoro.",r=>r.eri&&r.eri.oc,6,24,0,S],["BWAS","Work addiction","Media delle 7 risposte, da 1 a 5. Più alta, più il segnale è presente.",r=>r.bw,1,5,1,"var(--blue)"]];
+ $("pst").innerHTML=h+`<p class="note" style="margin:0 0 6px">${isDemo()?"Esempio con due valutazioni inventate. ":""}${L.length<2?"Dalla seconda valutazione vedrai anche l’andamento. ":""}Ogni punteggio ha la sua scala: le altezze non si confrontano tra un riquadro e l’altro.</p>`+Q.map(q=>pannello(q,L)).join("")+'<p class="note">Differenze piccole possono dipendere dal caso. Non sono diagnosi.</p>'}
+function pannello([s,n,d,f,lo,hi,dec,c,rif],L){const V=L.map(x=>({d:x.d,v:f(x.r)})).filter(x=>x.v!=null),W=400,H=146,x0=dDiff(L[0].d,L[L.length-1].d)||1,tit=`<div class="row"><b>${n}</b><span class="note" style="margin:0;white-space:nowrap">${s}</span></div><p class="note" style="margin:0">${d}</p>`;
+ if(!V.length)return `<div class="pq">${tit}<p class="note">Non ancora compilato.</p></div>`;
+ const X=k=>L.length<2?W/2:34+dDiff(L[0].d,k)/x0*(W-68),Y=v=>120-(v-lo)/(hi-lo)*94,tutti=V.length<=4,et=i=>tutti||i===0||i===V.length-1;let o=`<line x1="0" x2="${W}" y1="120" y2="120" stroke="var(--line)"/><line x1="0" x2="${W}" y1="26" y2="26" stroke="var(--line)"/>`;
+ if(rif!=null)o+=`<line x1="0" x2="${W}" y1="${Y(rif)}" y2="${Y(rif)}" stroke="var(--mute)" stroke-dasharray="5 4"/>`;
+ if(V.length>1)o+=`<path class="ln" fill="none" stroke="${c}" stroke-width="2.5" d="M${V.map(p=>X(p.d).toFixed(1)+","+Y(p.v).toFixed(1)).join("L")}"/>`;
+ V.forEach((p,i)=>{o+=`<circle cx="${X(p.d).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="5.5" fill="${c}" stroke="var(--card)" stroke-width="2"/>`;if(et(i))o+=`<text x="${X(p.d).toFixed(1)}" y="${(Y(p.v)-11).toFixed(1)}" font-size="17" font-weight="700" text-anchor="middle" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke">${fmt(p.v,dec)}</text><text x="${X(p.d).toFixed(1)}" y="142" font-size="15" text-anchor="middle" fill="var(--mute)">${dShort(p.d)}</text>`});
+ return `<div class="pq">${tit}<svg viewBox="0 -4 ${W} ${H+4}" width="100%" role="img" aria-label="${n}, ${s}: ${V.map(p=>dShort(p.d)+" "+fmt(p.v,dec)).join("; ")}">${o}</svg></div>`}
 /* Cambio di scheda e di schermata */
 let CUR="home";
 function view(t,quiet){refreshDay();if(t!=="rec"){clearInterval(TI);TI=null}CUR=t;["home","chk","per","cal","rec","stat","prof"].forEach(k=>$("t-"+k).classList.toggle("hide",k!==t));const nt=t==="chk"?cfrom:t==="per"?perFrom:t;[...$("nav").children].forEach(b=>b.dataset.t===nt?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));window.scrollTo(0,0);if(t==="cal")cal();if(t==="stat")stat();if(t==="home")home();if(t==="prof"){auth();menu();prof(null)}if(t==="rec")rs("home");
@@ -583,7 +708,7 @@ function rhome(){
  const r=rit(),c=r.cfg,lg=r.log,from=iso(addD(now,-6));
  let o='<h1>Il mio recupero</h1><p class="sub">Il lavoro può finire. Il tuo tempo può ricominciare.</p><p class="note" style="margin:-8px 0 16px">Qui trovi due momenti diversi: una pausa breve per ritrovare equilibrio mentre lavori e un rituale per chiudere la giornata di lavoro.</p>';
  const qn=r.q.filter(x=>x.type!=="non-adesso"),qa=qn.filter(x=>x.src==="adattiva").length,qw=qn.filter(x=>x.d>=from).length;
- o+=`<div class="card rday"><p class="eyebrow">Durante la giornata · 1–5 minuti</p><h2>Per ritrovare equilibrio durante la giornata</h2><p class="sub" style="margin:0 0 4px">Quando senti tensione o stanchezza mentre lavori. Non chiude la giornata: ti aiuta a riprendere con più calma.</p><button class="act" data-r="hb"><b>Respirazione consapevole</b><span class="note" style="display:block;margin:2px 0 0">Un momento per rallentare e ritrovare tranquillità · 1–2 minuti</span></button><button class="act" data-r="hs"><b>Pausa dagli schermi</b><span class="note" style="display:block;margin:2px 0 0">Prenditi un momento lontano dal lavoro · 5 minuti</span></button>${qn.length?`<p class="note">Pause brevi fatte: ${qn.length}${qa?" ("+qa+" da un suggerimento di Pausa)":""}, di cui ${qw} negli ultimi 7 giorni.</p>`:""}</div>`;
+ o+=`<div class="card rday"><p class="eyebrow">Durante la giornata · 1–5 minuti</p><h2>Per ritrovare equilibrio durante la giornata</h2><p class="sub" style="margin:0 0 4px">Quando senti tensione o stanchezza mentre lavori. Non chiude la giornata: ti aiuta a riprendere con più calma.</p><button class="act" data-r="hb"><b>Respirazione consapevole</b><span class="note" style="display:block;margin:2px 0 0">Un momento per rallentare e ritrovare tranquillità · 1–2 minuti</span></button><button class="act" data-r="hs"><b>Pausa dagli schermi</b><span class="note" style="display:block;margin:2px 0 0">Prenditi un momento lontano dal lavoro · 5 minuti</span></button>${qn.length?`<p class="note">Pause brevi fatte: ${qn.length}${qa&&FUNZIONI.pausaAdattiva?" ("+qa+" da un suggerimento di Pausa)":""}, di cui ${qw} negli ultimi 7 giorni.</p>`:""}</div>`;
  const eb='<p class="eyebrow">A fine giornata · 3–15 minuti</p>';
  if(!c)o+=`<div class="card rend">${eb}<h2>Il rituale di fine lavoro</h2><p class="sub" style="margin:0 0 4px">Il recupero comincia anche dai piccoli gesti. Crea un rituale che ti aiuti a lasciare il lavoro alle spalle e ritrovare il tuo tempo.</p><p class="note">Non hai ancora creato un rituale.</p><button class="cta" data-r="new">Crea il mio rituale</button></div>`;
  else o+=`<div class="card rend">${eb}<h2>Il tuo rituale di fine lavoro</h2><p class="sub" style="margin:0 0 10px">Hai scelto alcuni piccoli gesti per accompagnare la fine della giornata lavorativa.</p><div class="chips">${steps().map(id=>`<span class="tg on">${GA[id][1]}</span>`).join("")}</div><p class="note">Circa ${c.mins} minuti. ${rem(c)}</p><button class="cta" data-r="${r.pause?"resume":"start"}">${r.pause?"Riprendi il rituale":"Inizia il rituale"}</button><button class="cta o" data-r="edit">Modifica il rituale</button></div>`;
@@ -634,10 +759,10 @@ const adpOn=()=>{const a=adp();return a.on&&a.cHR&&a.cNot&&!a.quiet};
 /* Il prototipo non legge dati cardiaci reali: la simulazione usa il battito dei 13 giorni di esempio */
 function base(){const v=RH.slice();if(v.length<7)return null;const s=[...v].sort((a,b)=>a-b),mean=v.reduce((a,b)=>a+b,0)/v.length,sd=Math.sqrt(v.reduce((a,b)=>a+(b-mean)**2,0)/v.length);return{n:v.length,med:s[Math.floor(s.length/2)],mar:Math.max(8,2*sd)}}
 const baseTxt=()=>{const b=base();return b?`${Math.round(b.med)} bpm a riposo. È un valore di esempio (mediana dei ${b.n} giorni dimostrativi): il prototipo non riceve misurazioni reali. Il promemoria considera un aumento di almeno ${Math.round(b.mar)} bpm. È un criterio da validare, non una soglia medica.`:"Dati insufficienti."};
-function adpUI(){const a=adp(),hh=pad(now.getHours())+":"+pad(now.getMinutes()),sw=(id,l,v)=>`<div class="sw"><label for="${id}">${l}</label><input type="checkbox" id="${id}" ${v?"checked":""}></div>`;
- $("adpc").innerHTML=`<p style="margin:0 0 8px"><span class="pill w">Sperimentale · simulata</span></p><p class="note" style="margin:0 0 6px">Un invito discreto a fermarti un momento quando il battito a riposo è più alto del tuo andamento abituale. Non è un avviso sanitario e non indica stress o burnout.</p>${sw("ad_on","Promemoria basati sul battito",a.on)}${sw("ad_hr","Consenso alla lettura dei dati cardiaci",a.cHR)}${sw("ad_nt","Consenso alle notifiche",a.cNot)}${sw("ad_q","Modalità silenziosa",a.quiet)}<div role="group" aria-labelledby="ad_fl"><span id="ad_fl" style="display:block;font-weight:600;margin:18px 0 6px">Fascia oraria</span><div class="two"><input type="time" id="ad_f" value="${a.from}" aria-label="Dalle" aria-describedby="ad_fe"><input type="time" id="ad_t" value="${a.to}" aria-label="Alle" aria-describedby="ad_fe"></div><p class="err" id="ad_fe" role="alert"></p></div><label class="l" for="ad_m">Frequenza</label><select id="ad_m"><option value="1">Al massimo 1 al giorno</option><option value="2">Al massimo 2 al giorno</option></select><label class="l" for="ad_a">Attività suggerita</label><select id="ad_a"><option value="both">Respirazione e stacco</option><option value="resp">Solo respirazione</option><option value="stacco">Solo stacco</option></select><div class="h3">Valore abituale (di esempio)</div><p class="note" style="margin:0">${baseTxt()}</p><p class="note">Il consenso ai dati cardiaci è separato da quello alle notifiche. Pausa non sostituisce gli avvisi sanitari dello smartwatch.</p><h2 style="margin-top:20px">Prova la logica</h2><p class="note" style="margin:0 0 4px">Il prototipo non legge dati reali: inserisci una situazione di esempio.</p><div class="two"><div><label class="l" for="sx_b">Battito (bpm)</label><input id="sx_b" type="number" min="30" max="220" value="78" inputmode="numeric"></div><div><label class="l" for="sx_i">Inattività</label><select id="sx_i"><option value="5">5 minuti</option><option value="10" selected>10 minuti</option><option value="15">15 minuti</option></select></div></div><label class="l" for="sx_c">Contesto</label><select id="sx_c"><option value="rest">A riposo</option><option value="move">In movimento</option><option value="train">Allenamento</option><option value="sleep">Sonno</option></select><label class="l" for="sx_h">Ora</label><input type="time" id="sx_h" value="${hh}"><button class="cta" data-s="sim">Simula</button><button class="cta o" data-s="rst">Azzera le notifiche di oggi</button><div id="sxr" style="margin-top:12px"></div>`;
+function adpUI(){if(!FUNZIONI.pausaAdattiva)return;const a=adp(),hh=pad(now.getHours())+":"+pad(now.getMinutes()),sw=(id,l,v)=>`<div class="sw"><label for="${id}">${l}</label><input type="checkbox" id="${id}" ${v?"checked":""}></div>`;
+ $("adpc").innerHTML=`<p style="margin:0 0 8px"><span class="pill w">Sperimentale · simulata</span></p><p class="note" style="margin:0 0 6px">Un invito discreto a fermarti un momento quando il battito a riposo è più alto del tuo andamento abituale. Non è un avviso sanitario e non indica stress.</p>${sw("ad_on","Promemoria basati sul battito",a.on)}${sw("ad_hr","Consenso alla lettura dei dati cardiaci",a.cHR)}${sw("ad_nt","Consenso alle notifiche",a.cNot)}${sw("ad_q","Modalità silenziosa",a.quiet)}<div role="group" aria-labelledby="ad_fl"><span id="ad_fl" style="display:block;font-weight:600;margin:18px 0 6px">Fascia oraria</span><div class="two"><input type="time" id="ad_f" value="${a.from}" aria-label="Dalle" aria-describedby="ad_fe"><input type="time" id="ad_t" value="${a.to}" aria-label="Alle" aria-describedby="ad_fe"></div><p class="err" id="ad_fe" role="alert"></p></div><label class="l" for="ad_m">Frequenza</label><select id="ad_m"><option value="1">Al massimo 1 al giorno</option><option value="2">Al massimo 2 al giorno</option></select><label class="l" for="ad_a">Attività suggerita</label><select id="ad_a"><option value="both">Respirazione e stacco</option><option value="resp">Solo respirazione</option><option value="stacco">Solo stacco</option></select><div class="h3">Valore abituale (di esempio)</div><p class="note" style="margin:0">${baseTxt()}</p><p class="note">Il consenso ai dati cardiaci è separato da quello alle notifiche. Pausa non sostituisce gli avvisi sanitari dello smartwatch.</p><h2 style="margin-top:20px">Prova la logica</h2><p class="note" style="margin:0 0 4px">Il prototipo non legge dati reali: inserisci una situazione di esempio.</p><div class="two"><div><label class="l" for="sx_b">Battito (bpm)</label><input id="sx_b" type="number" min="30" max="220" value="78" inputmode="numeric"></div><div><label class="l" for="sx_i">Inattività</label><select id="sx_i"><option value="5">5 minuti</option><option value="10" selected>10 minuti</option><option value="15">15 minuti</option></select></div></div><label class="l" for="sx_c">Contesto</label><select id="sx_c"><option value="rest">A riposo</option><option value="move">In movimento</option><option value="train">Allenamento</option><option value="sleep">Sonno</option></select><label class="l" for="sx_h">Ora</label><input type="time" id="sx_h" value="${hh}"><button class="cta" data-s="sim">Simula</button><button class="cta o" data-s="rst">Azzera le notifiche di oggi</button><div id="sxr" style="margin-top:12px"></div>`;
  $("ad_m").value=a.max;$("ad_a").value=a.act}
-function adpSim(){const bv=$("sx_b").value;if(bv===""||!(+bv>=30&&+bv<=220)){$("sx_b").setAttribute("aria-invalid","true");$("sxr").innerHTML='<p class="err" role="alert">Inserisci un battito tra 30 e 220 bpm.</p>';$("sx_b").focus();return}$("sx_b").removeAttribute("aria-invalid");const a=adp(),b=base(),x={bpm:+$("sx_b").value,idle:+$("sx_i").value,ctx:$("sx_c").value,time:$("sx_h").value},sent=a.sent[TODAY]||0,ch=[];
+function adpSim(){if(!FUNZIONI.pausaAdattiva)return;const bv=$("sx_b").value;if(bv===""||!(+bv>=30&&+bv<=220)){$("sx_b").setAttribute("aria-invalid","true");$("sxr").innerHTML='<p class="err" role="alert">Inserisci un battito tra 30 e 220 bpm.</p>';$("sx_b").focus();return}$("sx_b").removeAttribute("aria-invalid");const a=adp(),b=base(),x={bpm:+$("sx_b").value,idle:+$("sx_i").value,ctx:$("sx_c").value,time:$("sx_h").value},sent=a.sent[TODAY]||0,ch=[];
  const add=(k,t)=>ch.push([k,t]);
  add(a.on&&a.cHR&&a.cNot,"Funzione attiva, con consenso ai dati cardiaci e alle notifiche");add(!a.quiet,"Modalità silenziosa disattivata");add(!!b,"Valore abituale disponibile (nel prototipo è un valore di esempio)");add(x.ctx==="rest","Persona a riposo, non in movimento, allenamento o sonno");add(x.idle>=10,"Inattività per almeno 10 minuti");
  add(!!b&&x.bpm>=b.med+b.mar,"Battito superiore al valore abituale"+(b?` (${x.bpm} bpm contro ${Math.round(b.med+b.mar)} bpm di riferimento)`:""));
@@ -647,21 +772,21 @@ function adpSim(){const bv=$("sx_b").value;if(bv===""||!(+bv>=30&&+bv<=220)){$("
  if(ok){a.sent[TODAY]=sent+1;a.last=Date.now();persist();showNotif()}}
 $("adpc").onchange=e=>{const t=e.target,a=adp(),m={ad_on:"on",ad_hr:"cHR",ad_nt:"cNot",ad_q:"quiet"};if(m[t.id])a[m[t.id]]=t.checked;else if(t.id==="ad_f"||t.id==="ad_t"){const f=$("ad_f").value,to=$("ad_t").value,okT=/^\d{2}:\d{2}$/.test(f)&&/^\d{2}:\d{2}$/.test(to)&&f<to;["ad_f","ad_t"].forEach(i=>okT?$(i).removeAttribute("aria-invalid"):$(i).setAttribute("aria-invalid","true"));$("ad_fe").textContent=okT?"":"L’orario di inizio deve precedere quello di fine: la fascia non è stata salvata.";if(!okT)return;a.from=f;a.to=to}else if(t.id==="ad_m")a.max=+t.value;else if(t.id==="ad_a")a.act=t.value;else return;persist()};
 $("adpc").onclick=e=>{const k=e.target.dataset.s;if(k==="sim")adpSim();if(k==="rst"){const a=adp();a.sent={};a.last=0;persist();$("sxr").innerHTML="<p class='note'>Contatori azzerati.</p>"}};
-function showNotif(){let n=$("ntf");if(!n){n=document.createElement("div");n.id="ntf";document.body.appendChild(n)}n.className="ntf";n.setAttribute("role","status");
+function showNotif(){if(!FUNZIONI.pausaAdattiva)return;let n=$("ntf");if(!n){n=document.createElement("div");n.id="ntf";document.body.appendChild(n)}n.className="ntf";n.setAttribute("role","status");
  n.innerHTML='<div class="note" style="margin:0">Pausa · Adesso · <b>Simulazione</b></div><b>Un piccolo momento per te?</b><p style="margin:4px 0 10px;font-size:15px">È un buon momento per rallentare. Ti va di dedicare due minuti a te stesso/a?</p><div class="row" style="justify-content:flex-start"><button class="cta" style="margin:0;width:auto;padding:8px 16px" data-n="open">Apri Pausa</button><button class="back" style="margin:0" data-n="x">Chiudi</button></div>';
  n.onclick=e=>{const d=e.target.dataset.n;if(d==="x")n.remove();if(d==="open"){n.remove();view("rec");rs("adp")}}}
-function radp(){const a=adp(),op=(r,t,d)=>`<button class="act" data-r="${r}"><b>${t}</b><span class="note" style="display:block;margin:2px 0 0">${d}</span></button>`;
- rb(`<button class="back" data-r="home">← Il mio recupero</button><h1>Un piccolo momento per te</h1><p style="margin:0 0 10px"><span class="pill w">Simulazione</span></p><div class="card"><p class="sub" style="margin:0">Nella simulazione, il battito che hai inserito è più alto del valore abituale di esempio durante il riposo: il prototipo non misura il tuo cuore. Questo dato, da solo, non indica stress, burnout o una condizione particolare. Puoi concederti un momento di pausa.</p></div>${a.act!=="stacco"?op("qb","Respira con calma","Un minuto di respirazione naturale e tranquilla, senza forzare il respiro."):""}${a.act!=="resp"?op("qs","Stacca 5 minuti","Allontanati dallo schermo, cambia ambiente o fai qualche passo."):""}${op("qn","Non adesso","Rimanda il promemoria oppure ignoralo, senza alcuna conseguenza.")}<div class="card al w" style="margin-top:14px"><p class="sub" style="margin:0">Se hai dolore al petto, difficoltà a respirare, svenimento o palpitazioni che non passano, non aspettare: chiedi subito una valutazione medica urgente.</p></div>`)}
+function radp(){if(!FUNZIONI.pausaAdattiva){rhome();return}const a=adp(),op=(r,t,d)=>`<button class="act" data-r="${r}"><b>${t}</b><span class="note" style="display:block;margin:2px 0 0">${d}</span></button>`;
+ rb(`<button class="back" data-r="home">← Il mio recupero</button><h1>Un piccolo momento per te</h1><p style="margin:0 0 10px"><span class="pill w">Simulazione</span></p><div class="card"><p class="sub" style="margin:0">Nella simulazione, il battito che hai inserito è più alto del valore abituale di esempio durante il riposo: il prototipo non misura il tuo cuore. Questo dato, da solo, non indica stress o una condizione particolare. Puoi concederti un momento di pausa.</p></div>${a.act!=="stacco"?op("qb","Respira con calma","Un minuto di respirazione naturale e tranquilla, senza forzare il respiro."):""}${a.act!=="resp"?op("qs","Stacca 5 minuti","Allontanati dallo schermo, cambia ambiente o fai qualche passo."):""}${op("qn","Non adesso","Rimanda il promemoria oppure ignoralo, senza alcuna conseguenza.")}<div class="card al w" style="margin-top:14px"><p class="sub" style="margin:0">Se hai dolore al petto, difficoltà a respirare, svenimento o palpitazioni che non passano, non aspettare: chiedi subito una valutazione medica urgente.</p></div>`)}
 Object.assign(RSC,{adp:radp,q:rq,qdone:rqd});
 /* Profilo: elenco delle voci e “I miei dati” */
-const PS=[["dat","I miei dati","Nome, fascia d’età e lavoro",()=>$("hdt").closest(".card")],["pri","Privacy e backup","Dove sono i dati, backup e blocco",()=>$("hpr").closest(".card")],["aut","Autorizzazioni","App di salute e biofeedback collegate",()=>$("alist").closest(".card")],["adp","Pausa adattiva","Promemoria basati sul battito",()=>$("hdp").closest(".card")],["asp","Aspetto","Tema chiaro, scuro o automatico",()=>$("theme").closest(".card")],["avv","Avvisi","Notifiche e sensibilità",()=>$("sens").closest(".card")],["val","Valutazione periodica","Scale validate ogni 4 settimane",()=>$("hvp").closest(".card")],["dem","Dati dimostrativi","Esempi per esplorare l’app",()=>$("hdd").closest(".card")],["fon","Fonti","Riferimenti scientifici",()=>document.querySelector(".card.src")]];
-function prof(p){const s=!!p;["pback"].forEach(i=>$(i).classList.toggle("hide",!s));["prsum","psub","pmenu","reset","psh"].forEach(i=>$(i).classList.toggle("hide",s));
+const PS=[["dat","I miei dati","Nome, fascia d’età e lavoro",()=>$("hdt").closest(".card")],["pri","Privacy e backup","Dove sono i dati, backup e blocco",()=>$("hpr").closest(".card")],["aut","Autorizzazioni","App di salute e biofeedback collegate",()=>$("alist").closest(".card")],["adp","Pausa adattiva","Promemoria basati sul battito",()=>$("hdp").closest(".card")],["asp","Aspetto","Tema chiaro, scuro o automatico",()=>$("theme").closest(".card")],["avv","Avvisi","Notifiche e sensibilità",()=>$("sens").closest(".card")],["val","Valutazione periodica","PSS-10, ERI-S e BWAS ogni 4 settimane",()=>$("hvp").closest(".card")],["dem","Dati dimostrativi","Esempi per esplorare l’app",()=>$("hdd").closest(".card")],["fon","Fonti","Riferimenti scientifici",()=>document.querySelector(".card.src")]];
+function prof(p){const s=!!p;["pback"].forEach(i=>$(i).classList.toggle("hide",!s));["prsum","psub","pmenu","onbre","reset","psh"].forEach(i=>$(i).classList.toggle("hide",s));
  PS.forEach(x=>x[3]().classList.toggle("hide",x[0]!==p));document.querySelector(".settings").style.cssText=s?"border:0;margin:0;padding:0":"";
  $("ph").textContent=s?PS.find(x=>x[0]===p)[1]:"Profilo";if(p==="adp")adpUI();if(p==="dat")pdUI();if(p==="pri")priUI();if(p==="val")pvUI();window.scrollTo(0,0)}
 const PI={"dat": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 20c1-4 4-6 8-6s7 2 8 6\"/>", "pri": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 018 0v3\"/>", "aut": "<path d=\"M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6z\"/><path d=\"M9 12l2 2 4-4\"/>", "adp": "<path d=\"M3 12h4l2-5 4 10 2-5h6\"/>", "asp": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400\"/>", "avv": "<path d=\"M6 17V11a6 6 0 0112 0v6l2 2H4z\"/><path d=\"M10 21h4\"/>", "val": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"3\"/><path d=\"M9 9h6M9 13h6M9 17h3\"/>", "dem": "<path d=\"M5 19V9M12 19V5M19 19v-7\"/>", "fon": "<path d=\"M5 5h9a4 4 0 014 4v10H9a4 4 0 01-4-4z\"/><path d=\"M9 9h5\"/>"};
 const pico=k=>`<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${PI[k]||""}</svg></span>`;
-function menu(){const n=SRC.filter(s=>T.auth[s[0]]).length,st={aut:n?n+(n===1?" connessa":" connesse"):"Nessuna",dat:(T.prof&&T.prof.nome)||"Facoltativo",pri:lkGet()?"Blocco attivo":(T.bk&&T.bk.ultimo?"Backup "+T.bk.ultimo.slice(0,10):"Nessun backup"),adp:adpOn()?"Attiva (simulata)":"Disattivata",asp:{auto:"Automatico",light:"Chiaro",dark:"Scuro"}[T.theme||"auto"],avv:$("nf").checked?"Attivi":"Disattivati",val:perNext(),dem:!demoOn()?"Disattivati":isDemo()?"In vista":"Disponibili",fon:""};
- $("pmenu").innerHTML=PS.map(s=>`<button class="mrow" data-p="${s[0]}">${pico(s[0])}<span><b>${s[1]}</b><span class="note" style="display:block;margin:0">${s[2]}</span></span><span class="mv">${esc(st[s[0]])} ›</span></button>`).join("")}
+function menu(){const n=SRC.filter(s=>T.auth[s[0]]).length,st={aut:n?n+(n===1?" connessa":" connesse"):"Nessuna",dat:(T.prof&&T.prof.nome)||"Facoltativo",pri:lkGet()?"Blocco attivo":(T.bk&&T.bk.ultimo?"Backup "+T.bk.ultimo.slice(0,10):"Nessun backup"),adp:adpOn()?"Attiva (simulata)":"Disattivata",asp:{auto:"Automatico",light:"Chiaro",dark:"Scuro"}[T.theme||"auto"],avv:$("nf").checked?"Attivi":"Disattivati",val:bozza()?"Da finire":perNext(),dem:!demoOn()?"Disattivati":isDemo()?"In vista":"Disponibili",fon:""};
+ $("pmenu").innerHTML=PS.filter(s=>(s[0]!=="aut"||FUNZIONI.datiFisiologici)&&(s[0]!=="adp"||FUNZIONI.pausaAdattiva)).map(s=>`<button class="mrow" data-p="${s[0]}">${pico(s[0])}<span><b>${s[1]}</b><span class="note" style="display:block;margin:0">${s[2]}</span></span><span class="mv">${esc(st[s[0]])} ›</span></button>`).join("")}
 $("pmenu").onclick=e=>{const b=e.target.closest("[data-p]");if(b){prof(b.dataset.p);$("ph").focus({preventScroll:true})}};
 $("pback").onclick=()=>{menu();prof(null);$("ph").focus({preventScroll:true})};
 const PDF=[["eta","Fascia d’età",["18–29","30–39","40–49","50–59","60 o più"]],["settore","Settore",["Sanità","Istruzione","Industria e manifattura","Servizi e consulenza","Pubblica amministrazione","Commercio","Tecnologia e IT","Altro"]],["ruolo","Tipo di ruolo",["Operativo/a","Impiegato/a","Specialista o professionista","Responsabile o coordinatore","Dirigente","Libero/a professionista","Altro"]],["anz","Anzianità di lavoro",["Meno di 1 anno","1–5 anni","6–10 anni","Più di 10 anni"]],["turni","Orario di lavoro",["Orario standard","Turni diurni","Turni con notti","Reperibilità o orario variabile"]],["modo","Modalità",["In sede","Da remoto","Ibrido"]]];
@@ -676,19 +801,19 @@ $("dv").onchange=function(){setView(this.checked?"demo":"mine")};
 $("theme").onclick=e=>{const m=e.target.dataset.th;if(!m)return;T.theme=m;persist();applyTheme(m)};
 const SRC=[["apple","Apple Salute","iPhone e Apple Watch"],["hc","Health Connect","Android e smartwatch compatibili"],["bio","Altre app di biofeedback","Garmin, Oura, Whoop e simili"]],SCOPES=["Sonno","Battito a riposo","HRV"];
 function auth(){
- const n=SRC.filter(s=>T.auth[s[0]]).length,H=T.h||{},hk=Object.keys(H),ds=hk.filter(k=>H[k].b||H[k].a).length,nb=hk.filter(k=>H[k].b).length,na=hk.filter(k=>H[k].a).length;
+ const n=SRC.filter(s=>T.auth[s[0]]).length,H=T.h||{},hk=Object.keys(H),ds=hk.filter(k=>H[k].s||H[k].a).length,nb=hk.filter(k=>H[k].s).length,na=hk.filter(k=>H[k].a).length;
  $("asum").textContent=n?n+(n===1?" fonte connessa":" fonti connesse"):"Nessuna fonte connessa";$("asum").className="pill"+(n?"":" off");
- $("prsum").innerHTML=`<h2>Il tuo riepilogo</h2><div class="bar"><div class="row"><span>Giorni con dati</span><b>${ds}</b></div></div><div class="bar"><div class="row"><span>Check-in burnout</span><b>${nb}</b></div></div><div class="bar"><div class="row"><span>Check-in dipendenza dal lavoro</span><b>${na}</b></div></div><div class="bar"><div class="row"><span>Valutazioni periodiche</span><b>${(T.per||[]).length}</b></div></div><div class="bar"><div class="row"><span>Fonti di dati connesse</span><b>${n}</b></div></div><p class="note">Conta solo i tuoi check-in: i dati di esempio non sono inclusi.</p>`;
+ $("prsum").innerHTML=`<h2>Il tuo riepilogo</h2><div class="bar"><div class="row"><span>Giorni con dati</span><b>${ds}</b></div></div><div class="bar"><div class="row"><span>Check-in stress lavoro-correlato</span><b>${nb}</b></div></div><div class="bar"><div class="row"><span>Check-in work addiction</span><b>${na}</b></div></div><div class="bar"><div class="row"><span>Valutazioni periodiche</span><b>${(T.per||[]).length}</b></div></div>${FUNZIONI.datiFisiologici?`<div class="bar"><div class="row"><span>Fonti di dati connesse</span><b>${n}</b></div></div>`:""}<p class="note">Conta solo i tuoi check-in: i dati di esempio non sono inclusi.</p>`;
  $("alist").innerHTML=SRC.map(([k,nm,d])=>{const a=T.auth[k];return `<div class="arow"><div class="row"><div><b>${nm}</b><div class="note" style="margin:0">${d}</div></div><span class="pill${a?"":" off"}">${a?"Connesso":"Non connesso"}</span></div><div class="chips" style="margin-top:8px">${SCOPES.map(s=>`<span class="tg${a?" on":""}">${a?"✓":"–"} ${s}</span>`).join("")}</div><div class="note">${a?"Ultima sincronizzazione: "+esc(a):"Nessun permesso concesso."}</div><button class="cta o" data-s="${k}" style="margin-top:10px">${a?"Revoca accesso":"Connetti"}</button></div>`}).join("")}
 $("alist").onclick=e=>{const k=e.target.dataset.s;if(!k)return;if(T.auth[k])delete T.auth[k];else T.auth[k]=new Date().toLocaleString("it-IT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});persist();auth()};
 /* Privacy: backup cifrato, ripristino, blocco con PIN, cancellazione */
-const enc=new TextEncoder(),dec=new TextDecoder(),LK="pausa3_lock",PREV="pausa3_prima",PREVD="pausa3_prima_data",LKT="pausa3_lkt",KEYS=["sens","theme","auth","demo","nf","h","rit","adp","prof","wk","per"];
+const enc=new TextEncoder(),dec=new TextDecoder(),LK="pausa3_lock",PREV="pausa3_prima",PREVD="pausa3_prima_data",LKT="pausa3_lkt",KEYS=["sens","theme","auth","demo","nf","h","rit","adp","prof","wk","per","bz"];
 function b64(u){let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
 const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(s)))].map(x=>x.toString(16).padStart(2,"0")).join("");
 async function dkey(pw,salt,iter){const m=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
 const pm=(t,err)=>{const e=$("prm");if(e){e.textContent=t;e.style.color=err?"var(--warn)":"var(--sage)"}};
-function ask(o){return new Promise(res=>{const v=document.createElement("div");v.className="ov";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-labelledby","dlgt");v.setAttribute("aria-describedby","dlgx");const prev=document.activeElement,IN=[document.querySelector(".app"),document.querySelector("nav"),$("lk")].filter(Boolean),was=IN.map(x=>x.inert);IN.forEach(x=>x.inert=true);
+function ask(o){return new Promise(res=>{const v=document.createElement("div");v.className="ov";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-labelledby","dlgt");v.setAttribute("aria-describedby","dlgx");const prev=document.activeElement,IN=[document.querySelector(".app"),document.querySelector("nav"),$("lk"),$("mg")].filter(Boolean),was=IN.map(x=>x.inert);IN.forEach(x=>x.inert=true);
  v.innerHTML=`<div class="dlg"><h2 id="dlgt">${o.t}</h2><p class="sub" id="dlgx" style="margin:0 0 12px">${o.x||""}</p>${o.i?`<input id="dlgi" type="${o.i}" ${o.im?`inputmode="${o.im}"`:""} ${o.ml?`maxlength="${o.ml}"`:""} autocomplete="off" aria-label="${o.il||o.t}" class="dli">`:""}<p class="note" id="dlge" role="alert" style="color:var(--warn);margin:6px 0 0">${o.err||""}</p><button class="cta" id="dlgo">${o.ok||"Conferma"}</button><button class="cta o" id="dlgc">${o.no||"Annulla"}</button></div>`;
  document.body.appendChild(v);const i=$("dlgi");(i||$("dlgc")).focus();
  const fin=r=>{v.remove();IN.forEach((x,j)=>x.inert=was[j]);if(prev&&prev.focus&&document.contains(prev))prev.focus();res(r)};
@@ -699,17 +824,17 @@ function pulisci(d){
  const obj=v=>v&&typeof v==="object"&&!Array.isArray(v);
  if(!obj(d))throw new Error("Il file non contiene dati di Pausa.");
  const o={},D=/^\d{4}-\d{2}-\d{2}$/,H=/^\d{2}:\d{2}$/,num=(v,a,b)=>typeof v==="number"&&isFinite(v)&&v>=a&&v<=b,str=(v,n)=>typeof v==="string"?v.slice(0,n):"",
-  a5=a=>Array.isArray(a)&&a.length===5&&a.every(v=>Number.isInteger(v)&&v>=1&&v<=5),ids=a=>Array.isArray(a)?a.filter(x=>typeof x==="string"&&has(GA,x)):[];
+  an=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(v=>Number.isInteger(v)&&v>=1&&v<=5),ids=a=>Array.isArray(a)?a.filter(x=>typeof x==="string"&&has(GA,x)):[];
  if(num(d.sens,2,5))o.sens=d.sens;
  if(["auto","light","dark"].includes(d.theme))o.theme=d.theme;
  if(typeof d.demo==="boolean")o.demo=d.demo;
  if(typeof d.nf==="boolean")o.nf=d.nf;
  if(obj(d.auth)){o.auth={};["apple","hc","bio"].forEach(k=>{if(typeof d.auth[k]==="string")o.auth[k]=str(d.auth[k],60)})}
  if(obj(d.h)){o.h={};Object.keys(d.h).forEach(k=>{if(!D.test(k)||!obj(d.h[k]))return;const e=d.h[k],x={};
-  if(a5(e.b))x.b=e.b;if(a5(e.a))x.a=e.a;
+  if(an(e.s,4))x.s=e.s;if(an(e.a,5))x.a=e.a;
   const hrs=(v,max)=>{if(v===""||v==null)return undefined;const n=typeof v==="number"?v:/^\s*\d+([.,]\d+)?\s*$/.test(String(v))?+String(v).replace(",","."):NaN;return isFinite(n)&&n>=0&&n<=max?Math.round(n*100)/100:undefined};
-  ["xb","xa"].forEach(q=>{if(!obj(e[q]))return;const y={f:Array.isArray(e[q].f)?e[q].f.filter(s=>typeof s==="string").slice(0,10).map(s=>s.slice(0,60)):[],nt:str(e[q].nt,2000)},w=hrs(e[q].wh,16);if(w!==undefined)y.wh=w;if(q==="xb"){const b=hrs(e[q].br,8);if(b!==undefined&&(w===undefined||b<=w))y.br=b}x[q]=y});
-  o.h[k]=x})}
+  const c=contestoDa(e);if(c){const y={f:Array.isArray(c.f)?c.f.filter(s=>typeof s==="string").slice(0,10).map(s=>s.slice(0,60)):[],nt:str(c.nt,4001)},w=hrs(c.wh,16),b=hrs(c.br,8);if(w!==undefined)y.wh=w;if(b!==undefined&&(w===undefined||b<=w))y.br=b;x.c=y}
+  if(Object.keys(x).length)o.h[k]=x})}
  if(obj(d.rit)){const r={log:[],q:[]},c=d.rit.cfg;
   if(obj(c)&&[3,5,10,15].includes(c.mins)&&ids(c.acts).length)r.cfg={mins:c.mins,acts:ord(ids(c.acts)),mode:["time","end","open","none"].includes(c.mode)?c.mode:"none",time:H.test(c.time||"")?c.time:"18:00"};
   if(Array.isArray(d.rit.log))r.log=d.rit.log.slice(0,2000).filter(x=>obj(x)&&D.test(x.d||"")&&["completed","interrupted"].includes(x.state)).map(x=>{const y={d:x.d,ts:num(x.ts,0,9e15)?x.ts:0,state:x.state,steps:ids(x.steps),n:num(x.n,0,50)?x.n:0};
@@ -722,31 +847,37 @@ function pulisci(d){
   o.rit=r}
  if(obj(d.adp)){const a=d.adp;o.adp={on:a.on===true,cHR:a.cHR===true,cNot:a.cNot===true,quiet:a.quiet===true,from:H.test(a.from||"")?a.from:"09:00",to:H.test(a.to||"")?a.to:"19:00",max:[1,2].includes(a.max)?a.max:2,gap:num(a.gap,1,12)?a.gap:3,act:["both","resp","stacco"].includes(a.act)?a.act:"both",sent:{},last:num(a.last,0,9e15)?a.last:0};
   if(obj(a.sent))Object.keys(a.sent).forEach(k=>{if(D.test(k)&&num(a.sent[k],0,50))o.adp.sent[k]=a.sent[k]})}
- if(Array.isArray(d.per)){const ai=(a,n,lo,hi)=>Array.isArray(a)&&a.length===n&&a.every(v=>Number.isInteger(v)&&v>=lo&&v<=hi);o.per=d.per.slice(0,500).filter(x=>obj(x)&&D.test(x.d||"")&&ai(x.bat,12,1,5)&&ai(x.bwas,7,1,5)&&ai(x.pss,10,0,4)).map(x=>({d:x.d,ts:num(x.ts,0,9e15)?x.ts:0,bat:x.bat.slice(),bwas:x.bwas.slice(),pss:x.pss.slice()})).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.ts-b.ts)}
+ if(Array.isArray(d.per)){const ai=(a,n,lo,hi)=>Array.isArray(a)&&a.length===n&&a.every(v=>Number.isInteger(v)&&v>=lo&&v<=hi);o.per=d.per.slice(0,500).filter(x=>obj(x)&&D.test(x.d||"")&&ai(x.bwas,7,1,5)&&ai(x.pss,10,0,4)).map(x=>{const y={d:x.d,ts:num(x.ts,0,9e15)?x.ts:0,bwas:x.bwas.slice(),pss:x.pss.slice()};if(ai(x.eri,16,1,4))y.eri=x.eri.slice();return y}).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.ts-b.ts)}
+ if(obj(d.bz)&&D.test(d.bz.d||"")){const bi=(a,n,lo,hi)=>Array.isArray(a)&&a.length===n&&a.every(v=>v===null||Number.isInteger(v)&&v>=lo&&v<=hi);if(bi(d.bz.pss,10,0,4)&&bi(d.bz.eri,16,1,4)&&bi(d.bz.bwas,7,1,5))o.bz={d:d.bz.d,pss:d.bz.pss.slice(),eri:d.bz.eri.slice(),bwas:d.bz.bwas.slice()}}
  if(obj(d.prof)){o.prof={};["nome","eta","settore","ruolo","anz","turni","modo"].forEach(k=>{if(typeof d.prof[k]==="string")o.prof[k]=d.prof[k].slice(0,k==="nome"?30:60)});if(d.prof.ore!==undefined&&/^\d{1,3}$/.test(String(d.prof.ore)))o.prof.ore=String(d.prof.ore)}
  if(obj(d.wk)){o.wk={};Object.keys(d.wk).forEach(k=>{if(D.test(k)&&typeof d.wk[k]==="string")o.wk[k]=d.wk[k].slice(0,2000)})}
  return o}
 function riassunto(o){const h=o.h||{},k=Object.keys(h);return `${k.length} giorni di check-in, ${((o.rit||{}).log||[]).length} rituali, ${((o.rit||{}).q||[]).length} pause brevi${o.prof&&o.prof.nome?" e il profilo":""}`}
-async function esporta(){
- const cifra=CR()&&$("pr_enc")&&$("pr_enc").checked,dati=snapshot(),env={app:"pausa",formato:2,creato:new Date().toISOString(),versione:(document.querySelector('meta[name="app-version"]')||{}).content||"sviluppo"};
- if(cifra){const pw=$("pr_pw").value;if(pw.length<8){pm("La password deve avere almeno 8 caratteri.",1);return}if(pw!==$("pr_pw2").value){pm("Le due password non coincidono.",1);return}
-  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=250000,k=await dkey(pw,salt,iter),c=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,enc.encode(JSON.stringify({dati})));
+/* Crea il file di backup e lo consegna. Formato 3 = dati senza burnout; formato 2 = backup dei dati della versione precedente (17b-migrazione).
+   Restituisce il nome del file, oppure null se la condivisione è stata annullata. */
+async function creaBackup(dati,pw,formato,suff){
+ const env={app:"pausa",formato,creato:new Date().toISOString(),versione:(document.querySelector('meta[name="app-version"]')||{}).content||"sviluppo"};
+ if(pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=250000,k=await dkey(pw,salt,iter),c=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,enc.encode(JSON.stringify({dati})));
   Object.assign(env,{cifrato:true,kdf:{alg:"PBKDF2-SHA256",iter,salt:b64(salt)},iv:b64(iv),cifra:b64(new Uint8Array(c))})}
  else{env.cifrato=false;env.sha256=CR()?await sha(JSON.stringify(dati)):"";env.dati=dati}
- const nome=`pausa-backup-${TODAY}${cifra?"-protetto":""}.json`,blob=new Blob([JSON.stringify(env)],{type:"application/json"}),f=new File([blob],nome,{type:"application/json"});
- if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){try{await navigator.share({files:[f],title:"Backup di Pausa"})}catch(e){if(e.name==="AbortError")return}}
- else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ const nome=`pausa-backup-${TODAY}${suff||""}${pw?"-protetto":""}.json`,blob=new Blob([JSON.stringify(env)],{type:"application/json"}),f=new File([blob],nome,{type:"application/json"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){try{await navigator.share({files:[f],title:"Backup di Pausa"});return nome}catch(e){if(e.name==="AbortError")return null}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return nome}
+async function esporta(){
+ const cifra=CR()&&$("pr_enc")&&$("pr_enc").checked;let pw="";
+ if(cifra){pw=$("pr_pw").value;if(pw.length<8){pm("La password deve avere almeno 8 caratteri.",1);return}if(pw!==$("pr_pw2").value){pm("Le due password non coincidono.",1);return}}
+ const nome=await creaBackup(snapshot(),pw,3);if(!nome)return;
  T.bk={ultimo:new Date().toISOString()};persist();priUI();pm("Backup creato: "+nome+(cifra?". Conserva la password: senza non si può aprire.":". Il file non è protetto: conservalo in un posto sicuro."))}
 async function ripristina(file){
  try{let j;try{j=JSON.parse(await file.text())}catch(e){throw new Error("Il file non è un backup di Pausa: non si riesce a leggerlo.")}
-  if(!j||j.app!=="pausa"||![1,2].includes(j.formato))throw new Error("Il file non è un backup di Pausa o proviene da una versione non supportata.");
+  if(!j||j.app!=="pausa"||![1,2,3].includes(j.formato))throw new Error("Il file non è un backup di Pausa o proviene da una versione non supportata.");
   let dati;
   if(j.cifrato){if(!CR())throw new Error("Questo browser non può aprire backup protetti da password.");if(!j.kdf||typeof j.kdf.salt!=="string"||typeof j.iv!=="string"||typeof j.cifra!=="string"||!Number.isInteger(j.kdf.iter)||j.kdf.iter<10000||j.kdf.iter>2000000)throw new Error("Il file di backup è danneggiato o non valido.");let err="";
    for(;;){const pw=await ask({t:"Backup protetto da password",x:"Inserisci la password scelta al momento dell’esportazione.",i:"password",il:"Password",ok:"Apri",err});if(pw===null)return;
     try{const k=await dkey(pw,ub64(j.kdf.salt),j.kdf.iter),pl=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(j.iv)},k,ub64(j.cifra));dati=JSON.parse(dec.decode(pl)).dati;break}catch(e){err="Password non corretta o file danneggiato."}}}
   else{if(typeof j.dati!=="object")throw new Error("Il file non contiene dati di Pausa.");if(j.sha256&&CR()&&j.sha256!==await sha(JSON.stringify(j.dati)))throw new Error("Il file risulta modificato o danneggiato: non lo ripristino.");dati=j.dati}
   const o=pulisci(dati),data=j.creato?new Date(j.creato).toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"}):"data sconosciuta";
-  const yes=await ask({t:"Ripristinare questo backup?",x:`Creato il ${data}. Contiene ${riassunto(o)}. I dati attuali di questo dispositivo verranno sostituiti: prima ne salvo una copia di sicurezza, che potrai riprendere con “Annulla ultimo ripristino”.`,ok:"Ripristina"});
+  const yes=await ask({t:"Ripristinare questo backup?",x:`Creato il ${data}. Contiene ${riassunto(o)}.${haBurnout(dati)?" I dati sul burnout presenti nel file non verranno ripristinati: Pausa non li usa più.":""} I dati attuali di questo dispositivo verranno sostituiti: prima ne salvo una copia di sicurezza, che potrai riprendere con “Annulla ultimo ripristino”.`,ok:"Ripristina"});
   if(!yes)return;
   try{localStorage.setItem(PREV,localStorage.getItem("pausa3")||"{}");localStorage.setItem(PREVD,new Date().toISOString())}catch(e){throw new Error("Non riesco a salvare la copia di sicurezza: il ripristino è annullato.")}
   const bk=T.bk;T=o;if(bk)T.bk=bk;sens=T.sens||3.4;persist();location.reload()
@@ -755,7 +886,7 @@ async function annulla(){const p=localStorage.getItem(PREV);if(!p)return;
  if(!await ask({t:"Tornare ai dati di prima del ripristino?",x:"I dati attuali verranno sostituiti con quelli salvati prima dell’ultimo ripristino.",ok:"Torna indietro"}))return;
  localStorage.setItem(PREV,localStorage.getItem("pausa3")||"{}");localStorage.setItem(PREVD,new Date().toISOString());localStorage.setItem("pausa3",p);location.reload()}
 async function wipe(){const y=await ask({t:"Cancellare tutti i dati?",x:"Verranno eliminati da questo dispositivo check-in, rituali, profilo, impostazioni e il blocco con PIN. Non si può annullare. Se vuoi conservarli, esporta prima un backup.",ok:"Cancella tutto"});
- if(!y)return;["pausa3",PREV,PREVD,LK,LKT].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()}
+ if(!y)return;["pausa3",PREV,PREVD,LK,LKT,INTRO].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()}
 const lkGet=()=>{try{return JSON.parse(localStorage.getItem(LK)||"null")}catch(e){return null}};
 async function pinHash(pin,salt,iter){const m=await crypto.subtle.importKey("raw",enc.encode(pin),"PBKDF2",false,["deriveBits"]);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},m,256)))}
 async function lkSet(pin,auto){const salt=crypto.getRandomValues(new Uint8Array(16));localStorage.setItem(LK,JSON.stringify({salt:b64(salt),iter:150000,hash:await pinHash(pin,salt,150000),auto}))}
@@ -771,23 +902,23 @@ let lkAt=0,lkFail=0,lkUntil=0;
 /* I tentativi sbagliati restano contati anche se si ricarica la pagina */
 try{const t=JSON.parse(localStorage.getItem(LKT)||"{}");lkFail=+t.f||0;lkUntil=+t.u||0}catch(e){}
 const lkSave=()=>{try{localStorage.setItem(LKT,JSON.stringify({f:lkFail,u:lkUntil}))}catch(e){}};
-function lock(){if(!lkGet()||$("lk"))return;const A=document.querySelector(".app"),N=document.querySelector("nav");A.inert=true;N.inert=true;
+function lock(){if(!lkGet()||$("lk"))return;const A=document.querySelector(".app"),N=document.querySelector("nav");A.inert=true;N.inert=true;["mg","onb"].forEach(i=>{if($(i))$(i).inert=true});
  const v=document.createElement("div");v.id="lk";v.className="ov";v.setAttribute("aria-label","Pausa è bloccata");v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");
  v.innerHTML=`<div class="dlg center">${BL}<h2 style="margin-top:12px">Pausa è bloccata</h2><p class="sub" style="margin:0 0 12px">Inserisci il PIN per continuare.</p><input id="lki" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="dli" aria-label="PIN"><p class="note" id="lke" role="alert" style="color:var(--warn);margin:6px 0 0"></p><button class="cta" id="lko">Sblocca</button><button class="back" id="lkf" style="margin-top:12px">Non ricordo il PIN</button></div>`;
  document.body.appendChild(v);$("lki").focus();
  const go=async()=>{const w=lkUntil-Date.now();if(w>0){$("lke").textContent="Troppi tentativi: riprova tra "+Math.ceil(w/1000)+" secondi.";return}
-  if(await lkCheck($("lki").value)){lkFail=0;lkUntil=0;lkSave();v.remove();A.inert=false;N.inert=false}
+  if(await lkCheck($("lki").value)){lkFail=0;lkUntil=0;lkSave();v.remove();A.inert=false;N.inert=false;avvisoMigrazione();onbSblocca()}
   else{lkFail++;$("lki").value="";$("lke").textContent="PIN non corretto.";if(lkFail>=5){lkUntil=Date.now()+30000;lkFail=0;$("lke").textContent="Troppi tentativi: riprova tra 30 secondi."}lkSave()}};
  $("lko").onclick=go;$("lki").onkeydown=e=>{if(e.key==="Enter")go()};$("lkf").onclick=()=>wipe()}
 document.addEventListener("visibilitychange",()=>{const L=lkGet();if(!L)return;if(document.hidden)lkAt=Date.now();else if(L.auto===0||Date.now()-lkAt>=L.auto*1000)lock()});
 function lockInit(){if(lkGet())lock()}
 function priUI(){
- const h=T.h||{},ks=Object.keys(h),nb=ks.filter(k=>h[k].b).length,na=ks.filter(k=>h[k].a).length,rl=(T.rit||{}).log||[],rq=(T.rit||{}).q||[],L=lkGet(),ext=!!document.querySelector('link[href*="fonts.googleapis.com"]'),
+ const h=T.h||{},ks=Object.keys(h),nb=ks.filter(k=>h[k].s).length,na=ks.filter(k=>h[k].a).length,rl=(T.rit||{}).log||[],rq=(T.rit||{}).q||[],L=lkGet(),ext=!!document.querySelector('link[href*="fonts.googleapis.com"]'),
   okLS=(()=>{try{localStorage.setItem("__p","1");localStorage.removeItem("__p");return true}catch(e){return false}})(),ub=(()=>{try{return !!localStorage.getItem(PREV)}catch(e){return false}})(),pd=(()=>{try{const d=localStorage.getItem(PREVD);return d&&!isNaN(Date.parse(d))?new Date(d).toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"}):""}catch(e){return ""}})();
  $("prc").innerHTML=`<div class="h3" style="margin-top:0">Dove sono i tuoi dati</div>
  <p class="note" style="margin:0">Restano solo su questo dispositivo, nella memoria del browser. Pausa non ha account né server e non invia i tuoi dati a nessuno.${okLS?"":" <b>Attenzione: l’archivio locale non è disponibile (forse stai usando la navigazione privata), quindi i dati non verranno conservati.</b>"}</p>
  <div class="h3">Cosa conserva</div>
- <p class="note" style="margin:0">${nb} giorni di check-in sul burnout e ${na} sulla dipendenza dal lavoro (con ore, pause, fattori e note), ${rl.length} rituali e ${rq.length} pause brevi, ${(T.per||[]).length} valutazioni periodiche, le impostazioni di Pausa adattiva e, se l’hai compilato, il profilo. Non chiede cognome, email né il titolo preciso del lavoro. Sonno, battito e HRV oggi sono solo dati dimostrativi e le connessioni alle app di salute sono simulate.</p>
+ <p class="note" style="margin:0">${nb} giorni di check-in sullo stress e ${na} sulla work addiction (con ore, pause, fattori e note), ${rl.length} rituali e ${rq.length} pause brevi, ${(T.per||[]).length} valutazioni periodiche${bozza()?" e una da finire":""}, ${FUNZIONI.pausaAdattiva?"le impostazioni di Pausa adattiva e":"le eventuali impostazioni di Pausa adattiva (funzione al momento disattivata) e"}, se l’hai compilato, il profilo. Non chiede cognome, email né il titolo preciso del lavoro.${FUNZIONI.datiFisiologici?" Sonno, battito e HRV oggi sono solo dati dimostrativi e le connessioni alle app di salute sono simulate.":" Sonno, battito, HRV e collegamenti alle app di salute non sono attivi in questa versione."}</p>
  <div class="h3">Cosa esce dal dispositivo</div>
  <p class="note" style="margin:0">${ext?"All’apertura l’app scarica i caratteri da Google Fonts: questo comporta una richiesta a Google, che vede il tuo indirizzo IP. Nient’altro viene inviato.":"Niente: i caratteri sono inclusi nell’app e non viene contattato nessun altro sito."}</p>
  <div class="h3">Dati sensibili</div>
@@ -815,15 +946,110 @@ $("prc").onchange=async e=>{const t=e.target;if(t.id==="pr_enc")$("pr_pwb").clas
 $("reset").onclick=()=>wipe();
 
 /* All’apertura: i dati salvati passano dallo stesso controllo del ripristino; se qualcosa non è valido viene scartato */
-function ripulisciArchivio(){try{const raw=localStorage.getItem("pausa3");if(!raw)return;const o=pulisci(JSON.parse(raw)),bk=T.bk;if(bk&&typeof bk.ultimo==="string"&&!isNaN(Date.parse(bk.ultimo)))o.bk={ultimo:bk.ultimo.slice(0,40)};T=o;T.auth=T.auth||{};sens=T.sens?+T.sens:3.4;$("sens").value=String(sens)}catch(e){}}
+function ripulisciArchivio(){cercaBurnout();try{const raw=localStorage.getItem("pausa3");if(!raw)return;const o=pulisci(JSON.parse(raw)),bk=T.bk;if(bk&&typeof bk.ultimo==="string"&&!isNaN(Date.parse(bk.ultimo)))o.bk={ultimo:bk.ultimo.slice(0,40)};T=o;T.auth=T.auth||{};sens=T.sens?+T.sens:3.4;$("sens").value=String(sens)}catch(e){}}
+/* Migrazione dal modello con il burnout (fino alla 1.3.0) a quello con lo stress lavoro-correlato.
+   Prima:  h[data] = { b:[5 risposte burnout], a:[5], xb:{wh,br,f,nt}, xa:{wh,nt} }      per = [{ d, ts, bat[12], bwas[7], pss[10] }]
+   Adesso: h[data] = { s:[4 risposte POS], a:[5], c:{wh,br,f,nt} }                       per = [{ d, ts, bwas[7], pss[10], eri[16] facoltativo }]
+   Ore, pause, fattori e note passano nel contesto della giornata (c): non si perdono insieme alle risposte sul burnout.
+   Finché la persona non conferma l’avviso, SOLO_LETTURA impedisce ogni salvataggio: nella memoria del browser non cambia nulla. */
+const isObj=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
+/* Quanti dati di burnout ci sono: n = check-in, v = valutazioni con il BAT-12 */
+function contaBurnout(d){if(!isObj(d))return{n:0,v:0};const h=isObj(d.h)?Object.values(d.h):[],p=Array.isArray(d.per)?d.per:[];
+ return{n:h.filter(e=>isObj(e)&&e.b!==undefined).length,v:p.filter(x=>isObj(x)&&x.bat!==undefined).length}}
+const haBurnout=d=>{const c=contaBurnout(d);return c.n+c.v>0};
+/* Contesto della giornata dai vecchi campi. Se le ore dei due check-in sono diverse valgono quelle salvate con le pause (xb); le note si uniscono. */
+function contestoDa(e){if(isObj(e.c))return e.c;const b=isObj(e.xb)?e.xb:null,a=isObj(e.xa)?e.xa:null;if(!b&&!a)return null;
+ const B=b||{},A=a||{},no=v=>v===undefined||v===null||v==="",nt=[...new Set([B.nt,A.nt].filter(s=>typeof s==="string"&&s.trim()).map(s=>s.slice(0,2000)))].join("\n");
+ return{wh:no(B.wh)?A.wh:B.wh,br:B.br,f:B.f,nt}}
+const leggi=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+let VECCHI=null;
+/* Da chiamare prima della pulizia all’apertura */
+function cercaBurnout(){const d=leggi("pausa3"),p=leggi(PREV);if(haBurnout(d)||haBurnout(p)){VECCHI={d,c:contaBurnout(d),prima:haBurnout(p)};SOLO_LETTURA=true}}
+async function esportaVecchi(){const dati={};KEYS.forEach(k=>{if(isObj(VECCHI.d)&&VECCHI.d[k]!==undefined)dati[k]=VECCHI.d[k]});let pw="",err="";
+ if(CR())for(;;){pw=await ask({t:"Scegli una password per il backup",x:"Almeno 8 caratteri. Se la dimentichi, il backup non si può aprire.",i:"password",il:"Password del backup",ok:"Avanti",err});if(pw===null)return;
+  if(pw.length<8){err="La password deve avere almeno 8 caratteri.";continue}
+  const p2=await ask({t:"Ripeti la password",i:"password",il:"Ripeti la password",ok:"Esporta"});if(p2===null)return;if(p2===pw)break;err="Le due password non coincidono."}
+ else if(!await ask({t:"Backup senza password",x:"Questo browser non può proteggere il file: chiunque lo apra potrà leggerlo.",ok:"Esporta comunque"}))return;
+ const nome=await creaBackup(dati,pw,2,"-versione-precedente");if(!nome)return;T.bk={ultimo:new Date().toISOString()};$("mgm").textContent="Backup creato: "+nome+"."}
+function confermaMigrazione(){const prima=leggi(PREV);let vecchia=null;
+ try{vecchia=localStorage.getItem("pausa3");T.sens=sens;localStorage.setItem("pausa3",JSON.stringify(T));
+  if(VECCHI.prima){const o=pulisci(prima);if(isObj(prima.bk)&&typeof prima.bk.ultimo==="string")o.bk={ultimo:prima.bk.ultimo.slice(0,40)};localStorage.setItem(PREV,JSON.stringify(o))}
+  if(haBurnout(leggi("pausa3"))||haBurnout(leggi(PREV)))throw 0}
+ catch(e){try{if(vecchia!==null)localStorage.setItem("pausa3",vecchia)}catch(x){}$("mgm").textContent="Non riesco a salvare in questo browser: non ho eliminato nulla. Riprova più tardi.";return}
+ VECCHI=null;SOLO_LETTURA=false;$("mg").remove();document.querySelector(".app").inert=false;document.querySelector("nav").inert=false;sync();auth();view("home")}
+function avvisoMigrazione(){if(!SOLO_LETTURA||$("lk"))return;document.querySelector(".app").inert=true;document.querySelector("nav").inert=true;
+ let v=$("mg");if(v){v.inert=false;$("mgt").focus();return}
+ const {c,prima}=VECCHI,li=[c.n?`${c.n} check-in sul burnout`:"",c.v?`${c.v} ${c.v===1?"risultato":"risultati"} del questionario BAT-12`:"",prima?"i dati di burnout nella copia di sicurezza dell’ultimo ripristino":""].filter(Boolean);
+ v=document.createElement("div");v.id="mg";v.className="ov";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-labelledby","mgt");v.setAttribute("aria-describedby","mgx");
+ v.innerHTML=`<div class="dlg"><h2 id="mgt" tabindex="-1" style="outline:0">Pausa non misura più il burnout</h2><div id="mgx"><p class="sub" style="margin:0 0 10px">Ora segue lo stress lavoro-correlato e la work addiction (dipendenza dal lavoro). Per continuare, da questo dispositivo verranno eliminati:</p><ul style="padding-left:18px;margin:0 0 10px">${li.map(x=>"<li>"+x+"</li>").join("")}</ul><p class="sub" style="margin:0 0 10px"><b>Restano</b> i check-in sulla work addiction, ore, pause, fattori e note, i risultati di BWAS e PSS-10, i rituali e il profilo.</p><p class="note" style="margin:0">L’eliminazione non si può annullare. Il backup conserva anche i dati di burnout, ma questa versione non li legge: se lo ripristini qui, tornano solo gli altri dati.</p></div><p class="note" id="mgm" role="status"></p>${isObj(VECCHI.d)?'<button class="cta o" id="mge">Esporta prima un backup</button>':""}<button class="cta" id="mgo">Procedi ed elimina</button></div>`;
+ document.body.appendChild(v);if($("mge"))$("mge").onclick=()=>esportaVecchi();$("mgo").onclick=confermaMigrazione;
+ v.onkeydown=e=>{if(e.key!=="Tab")return;const f=[...v.querySelectorAll("button")],a=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement===a||!f.includes(document.activeElement))){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}};
+ $("mgt").focus()}
+/* Introduzione (onboarding), proposta A «La finestra»: tre schermate che si vedono alla prima apertura, prima di avere dati.
+   Si può saltare (si arriva alla schermata sui dati) e rivedere dal Profilo. Il segno «già vista» sta in una chiave a parte,
+   pausa3_intro: non è un dato personale, non entra nei backup e si cancella con «Cancella tutti i miei dati».
+   Testi: devono restare uguali per tutti i partecipanti allo studio. Se cambia il modo di raccogliere i dati, va aggiornata la terza. */
+const INTRO="pausa3_intro";
+const ONB=[
+ {h:"Il lavoro può finire. Il tuo tempo può ricominciare.",p:["Pausa ti aiuta a osservare lo stress lavoro-correlato e la work addiction, cioè la dipendenza dal lavoro, e a chiudere la giornata con piccoli gesti."],n:"È un prototipo di ricerca, non uno strumento diagnostico."},
+ {h:"Un check-in al giorno, circa 2 minuti",p:["Nove frasi e qualche dato sulla giornata. Con 3 check-in in 7 giorni vedi le prime medie.","Ogni 4 settimane ci sono anche tre questionari, circa 6 minuti."]},
+ {h:"Le tue risposte restano su questo telefono",p:["L’app non le invia a nessuno. Se vuoi, puoi fare un backup o proteggere Pausa con un PIN."]}];
+/* La stessa finestra in tre momenti: 0 mattino, 1 tramonto, 2 sera. È solo decorazione. */
+function onbDisegno(i){const c=[["#D5E0E3","#A9BFA9","#7E9F86"],["#EBD9B4","#A7A06F","#7F8658"],["#476883","#2F4A56","#243C42"]][i],F="var(--ob-f)",
+ astro=['<circle cx="244" cy="104" r="25" fill="#F8F7F0"/>','<circle cx="163" cy="196" r="31" fill="#A8651A"/>','<circle cx="243" cy="106" r="20" fill="#F8F7F0"/><circle cx="234" cy="100" r="18" fill="#476883"/><circle cx="140" cy="92" r="2" fill="#F8F7F0"/><circle cx="168" cy="128" r="2" fill="#F8F7F0"/><circle cx="120" cy="140" r="2" fill="#F8F7F0"/>'][i],
+ pc=['<rect x="196" y="262" width="104" height="70" rx="6" fill="var(--ob-p)"/><rect x="203" y="269" width="90" height="56" rx="2" fill="#F8F7F0"/><rect x="211" y="279" width="46" height="5" rx="2.5" fill="#7A8775"/><rect x="211" y="291" width="70" height="5" rx="2.5" fill="#D1D8C8"/><rect x="211" y="303" width="58" height="5" rx="2.5" fill="#D1D8C8"/><path d="M184 332H312L318 342H178Z" fill="var(--ob-q)"/>','<path d="M196 332L214 286H306L300 332Z" fill="var(--ob-p)"/><path d="M184 332H312L318 342H178Z" fill="var(--ob-q)"/>','<rect x="182" y="331" width="132" height="11" rx="4" fill="var(--ob-p)"/><rect x="236" y="331" width="24" height="3" rx="1.5" fill="#7E9F86"/>'][i],
+ altro=i?'<path d="M102 301C97 294 107 289 102 281M115 301C110 294 120 289 115 281" fill="none" stroke="var(--line-c)" stroke-width="2" stroke-linecap="round"/>':`<path d="M32 340L46 329H80L68 340Z" fill="${F}" stroke="var(--line-c)" stroke-width="1.5"/>`;
+ return `<svg viewBox="0 0 390 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="78" y="52" width="234" height="232" rx="6" fill="${c[0]}"/>${astro}<path d="M78 226C120 190 168 198 206 220C246 242 282 208 312 200V284H78Z" fill="${c[1]}"/><path d="M78 256C132 232 180 262 226 250C262 240 290 244 312 236V284H78Z" fill="${c[2]}"/><path d="M195 52V284M78 152H312" stroke="${F}" stroke-width="7"/><rect x="78" y="52" width="234" height="232" rx="6" fill="none" stroke="${F}" stroke-width="11"/><rect x="60" y="284" width="270" height="12" rx="4" fill="${F}"/><path d="M92 310H126V331A9 9 0 0 1 117 340H101A9 9 0 0 1 92 331Z" fill="${F}" stroke="var(--line-c)" stroke-width="1.5"/><path d="M126 316H131A7 7 0 0 1 131 330H126" fill="none" stroke="var(--line-c)" stroke-width="3"/>${altro}${pc}</svg>`}
+const introVista=()=>{try{return !!localStorage.getItem(INTRO)}catch(e){return true}};
+/* Chi ha già dati personali (anche da un backup o da una versione precedente) non la vede */
+const haDati=()=>!!(Object.keys(T.h||{}).length||(T.per||[]).length||T.bz||((T.rit||{}).log||[]).length||((T.rit||{}).q||[]).length||(T.rit||{}).cfg||Object.values(T.prof||{}).some(Boolean)||Object.keys(T.wk||{}).length);
+const onbInerte=v=>{document.querySelector(".app").inert=v;document.querySelector("nav").inert=v};
+/* Dopo il PIN: se l’introduzione era aperta l’app resta ferma, altrimenti si controlla se va mostrata */
+function onbSblocca(){if($("onb")){$("onb").inert=false;onbInerte(true);$("onbh").focus({preventScroll:true})}else onbAvvia()}
+let onbI=0,onbRiv=false;
+function onbAvvia(){if(introVista()||SOLO_LETTURA||$("lk")||haDati())return;onbApri(false)}
+function onbApri(riv){onbRiv=riv;onbI=0;let v=$("onb");if(!v){v=document.createElement("div");v.id="onb";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-labelledby","onbh");document.body.appendChild(v);
+  v.onclick=e=>{const b=e.target.closest("[data-o]");if(b)onbVai(b.dataset.o)};
+  v.onkeydown=e=>{if(e.key==="Escape"&&onbRiv){onbVai("fine");return}if(e.key!=="Tab")return;const f=[...v.querySelectorAll("button")],a=f[0],z=f[f.length-1],x=document.activeElement;if(e.shiftKey&&(x===a||!f.includes(x))){e.preventDefault();z.focus()}else if(!e.shiftKey&&x===z){e.preventDefault();a.focus()}}}
+ onbInerte(true);onbMostra()}
+function onbMostra(){const s=ONB[onbI],ult=onbI===ONB.length-1,punti=`<div class="onbd" role="img" aria-label="Schermata ${onbI+1} di ${ONB.length}">${ONB.map((_,i)=>`<i${i===onbI?' class="on"':""}></i>`).join("")}</div>`;
+ $("onb").innerHTML=`<div class="onbp"><div class="onbf s${onbI}">${onbDisegno(onbI)}${onbI?'<button class="onbt ind" data-o="ind" aria-label="Indietro">←<span class="tx"> Indietro</span></button>':""}${ult?"":'<button class="onbt sal" data-o="salta">Salta</button>'}</div>
+ <div class="onbc"><div><h1 id="onbh" tabindex="-1">${s.h}</h1>${s.p.map(x=>`<p>${x}</p>`).join("")}${s.n?`<p class="nt">${s.n}</p>`:""}</div>
+ ${ult?`<div class="onba">${punti}${onbRiv?'<button class="cta" data-o="fine">Torna al Profilo</button>':`<button class="cta" data-o="chk">Fai il primo check-in</button>${demoOn()?'<button class="cta o" data-o="demo">Guarda un esempio</button>':'<button class="cta o" data-o="fine">Vai alla Home</button>'}`}</div>`:`<div class="onbn">${punti}<button class="cta" data-o="av">Avanti</button></div>`}</div></div>`;
+ $("onb").scrollTop=0;$("onbh").focus({preventScroll:true})}
+function onbVai(a){if(a==="av")onbI++;else if(a==="ind")onbI--;else if(a==="salta")onbI=ONB.length-1;else{const riv=onbRiv;try{localStorage.setItem(INTRO,"1")}catch(e){}$("onb").remove();onbInerte(false);
+  if(a==="chk")openChk();else if(a==="demo"){setView("demo");view("home")}else if(riv){view("prof");$("onbre").focus()}else view("home");return}
+ onbMostra()}
+$("onbre").onclick=()=>onbApri(true);
 /* Avvio: ordine delle operazioni all’apertura dell’app */
+applicaFunzioni();
 ripulisciArchivio();
 applyTheme(T.theme||"auto");
 sync();
 auth();
 home();
 lockInit();
+avvisoMigrazione();
+onbAvvia();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&refreshDay()&&["home","cal","stat"].includes(CUR))view(CUR,true)});
+</script>
+<script>
+(function(){
+ if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){})}
+ if(!("serviceWorker" in navigator))return;
+ function banner(){
+  if(document.getElementById("upd"))return;
+  var n=document.createElement("div");n.id="upd";n.className="ntf";n.setAttribute("role","status");
+  n.innerHTML='<b>Nuova versione disponibile</b><p style="margin:4px 0 10px;font-size:15px">I tuoi dati restano nel telefono. Aggiorna quando preferisci, per esempio dopo aver concluso quello che stai facendo.</p><div class="row" style="justify-content:flex-start"><button class="cta" style="margin:0;width:auto;padding:8px 16px" data-u="go">Aggiorna</button><button class="back" style="margin:0" data-u="no">Più tardi</button></div>';
+  n.onclick=function(e){var d=e.target.dataset.u;if(d==="go")location.reload();if(d==="no")n.remove()};
+  document.body.appendChild(n)}
+ window.addEventListener("load",function(){
+  navigator.serviceWorker.register("sw.js").then(function(reg){
+   reg.addEventListener("updatefound",function(){var w=reg.installing;if(!w)return;w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)banner()})});
+   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")reg.update().catch(function(){})});
+   setInterval(function(){reg.update().catch(function(){})},3600000)
+  }).catch(function(){})})
+})();
 </script>
 </body>
 </html>

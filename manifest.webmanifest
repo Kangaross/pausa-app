@@ -1,16 +1,19 @@
 {
-  "name": "Pausa",
+  "id": "./",
+  "name": "Pausa – stress lavoro-correlato e work addiction",
   "short_name": "Pausa",
-  "description": "Prototipo di ricerca su burnout e dipendenza dal lavoro.",
+  "description": "Monitoraggio dello stress lavoro-correlato e della work addiction, con un rituale di fine lavoro.",
   "lang": "it",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#E9ECE2",
-  "theme_color": "#7A9D85",
+  "theme_color": "#4F7A62",
+  "categories": ["health", "lifestyle"],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
